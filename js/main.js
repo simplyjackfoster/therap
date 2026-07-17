@@ -247,31 +247,78 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (contactForms.length && body.dataset.contactEndpoint) {
     const endpoint = body.dataset.contactEndpoint;
+
+    const buildMessageBody = (formData) => {
+      const name = formData.get('Name') || '';
+      const email = formData.get('Email') || '';
+      const phone = formData.get('Phone') || '';
+      const message = formData.get('Message') || '';
+      return [
+        `Name: ${name}`,
+        `Email: ${email}`,
+        phone ? `Phone: ${phone}` : '',
+        '',
+        'Message:',
+        message,
+      ]
+        .filter(Boolean)
+        .join('\n');
+    };
+
     contactForms.forEach((form) => {
       form.setAttribute('action', endpoint);
 
+      const fallbackPanel = form.querySelector('[data-mailto-fallback]');
+      const statusEl = fallbackPanel ? fallbackPanel.querySelector('[data-copy-status]') : null;
+
+      const reportStatus = (message) => {
+        if (statusEl) {
+          statusEl.textContent = message;
+        }
+      };
+
+      const writeClipboard = (text, successMessage) => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => reportStatus(successMessage),
+            () => reportStatus('Could not copy automatically — please select the text and copy it.')
+          );
+        } else {
+          reportStatus('Could not copy automatically — please select the text and copy it.');
+        }
+      };
+
+      if (fallbackPanel && endpoint.startsWith('mailto:')) {
+        const emailAddress = endpoint.slice('mailto:'.length);
+        const copyEmailButton = fallbackPanel.querySelector('[data-copy-email]');
+        const copyMessageButton = fallbackPanel.querySelector('[data-copy-message]');
+
+        if (copyEmailButton) {
+          copyEmailButton.addEventListener('click', () => {
+            writeClipboard(emailAddress, 'Email address copied.');
+          });
+        }
+
+        if (copyMessageButton) {
+          copyMessageButton.addEventListener('click', () => {
+            writeClipboard(buildMessageBody(new FormData(form)), 'Your message was copied — paste it into any email.');
+          });
+        }
+      }
+
       form.addEventListener('submit', (event) => {
         const formData = new FormData(form);
-        const name = formData.get('Name') || '';
-        const email = formData.get('Email') || '';
         trackEvent('contact_submit', { label: 'contact_form' });
 
         if (endpoint.startsWith('mailto:')) {
           event.preventDefault();
-          const phone = formData.get('Phone') || '';
-          const message = formData.get('Message') || '';
           const subject = encodeURIComponent('Consultation request from website');
-          const bodyLines = [
-            `Name: ${name}`,
-            `Email: ${email}`,
-            phone ? `Phone: ${phone}` : '',
-            '',
-            'Message:',
-            message,
-          ]
-            .filter(Boolean)
-            .join('\n');
-          const mailtoUrl = `${endpoint}?subject=${subject}&body=${encodeURIComponent(bodyLines)}`;
+          const mailtoUrl = `${endpoint}?subject=${subject}&body=${encodeURIComponent(buildMessageBody(formData))}`;
+
+          if (fallbackPanel) {
+            fallbackPanel.hidden = false;
+          }
+
           window.location.href = mailtoUrl;
         }
       });

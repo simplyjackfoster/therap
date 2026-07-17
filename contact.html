@@ -143,6 +143,14 @@
                 </div>
                 <button class="button" type="submit" data-track-event="contact_submit">Send message</button>
                 <p class="form__helper">By submitting you consent to email follow-up. For clinical intake, use the secure portal linked below.</p>
+                <div class="form__fallback" data-mailto-fallback hidden>
+                    <p><strong>Your email app should have opened with your message ready to send.</strong> If nothing happened, you can email me directly at <a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@gmail.com</a>. I reply within two business days.</p>
+                    <div class="form__fallback-actions">
+                        <button class="button button--outline" type="button" data-copy-email>Copy email address</button>
+                        <button class="button button--outline" type="button" data-copy-message>Copy your message</button>
+                    </div>
+                    <p class="form__helper" data-copy-status role="status" aria-live="polite"></p>
+                </div>
             </form>
         </section>
 
