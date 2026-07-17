@@ -34,6 +34,7 @@
   --font-heading: "Lora", "Merriweather", serif;
   --font-body: "Open Sans", "Helvetica Neue", Arial, sans-serif;
   --max-width: 1120px;
+  --measure: 65ch;
   --radius-xl: 28px;
   --radius-lg: 22px;
   --radius-md: 16px;
@@ -57,6 +58,11 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+}
+
+/* Keep anchor targets visible below the sticky header. */
+[id] {
+  scroll-margin-top: calc(var(--header-height) + 1rem);
 }
 
 body {
@@ -234,7 +240,7 @@ ol {
   font-weight: 600;
   font-size: 0.95rem;
   letter-spacing: 0.015em;
-  padding: 0.35rem 0;
+  padding: 0.6rem 0;
   border-bottom: 2px solid transparent;
   transition: color var(--transition-base), border-color var(--transition-base);
 }
@@ -397,6 +403,11 @@ ol {
 
 .section__description {
   max-width: 680px;
+}
+
+.section p,
+.section li {
+  max-width: var(--measure);
 }
 
 .grid-two {
@@ -619,6 +630,8 @@ ol {
 
 .footer a {
   color: inherit;
+  display: inline-block;
+  padding: 0.15rem 0;
 }
 
 .footer__inner {
@@ -791,6 +804,11 @@ ol {
   .nav__list.is-open {
     max-height: 520px;
     opacity: 1;
+  }
+
+  .nav__list .nav__link {
+    display: block;
+    padding: 0.75rem 0.5rem;
   }
 }
 
