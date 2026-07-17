@@ -659,6 +659,15 @@ ol {
   background: var(--color-primary);
 }
 
+/* Hidden while an equivalent call-to-action is already on screen, so the
+   pill never stacks on the hero button or covers the crisis notice. */
+.mobile-cta.is-suppressed {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--transition-base), visibility var(--transition-base);
+}
+
 .table {
   width: 100%;
   border-collapse: collapse;

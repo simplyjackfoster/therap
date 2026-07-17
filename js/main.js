@@ -184,6 +184,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  if (mobileCta && 'IntersectionObserver' in window) {
+    const equivalentActions = document.querySelectorAll('.hero__actions .button, .form [type="submit"]');
+    if (equivalentActions.length) {
+      const onScreen = new Set();
+      const ctaObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            onScreen.add(entry.target);
+          } else {
+            onScreen.delete(entry.target);
+          }
+        });
+        const suppressed = onScreen.size > 0;
+        mobileCta.classList.toggle('is-suppressed', suppressed);
+        mobileCta.setAttribute('aria-hidden', String(suppressed));
+        mobileCta.tabIndex = suppressed ? -1 : 0;
+      });
+      equivalentActions.forEach((element) => ctaObserver.observe(element));
+    }
+  }
+
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!prefersReducedMotion && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
