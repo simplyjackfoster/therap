@@ -19,6 +19,7 @@
   --shadow-soft: 0 30px 60px rgba(51, 72, 64, 0.18);
   --shadow-card: 0 18px 40px rgba(46, 63, 55, 0.12);
   --transition-base: 220ms ease;
+  --fade-distance: 24px;
   --space-xs: 0.5rem;
   --space-sm: 0.75rem;
   --space-md: 1.25rem;
@@ -776,15 +777,29 @@ ol {
   }
 }
 
-.fade-up {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 420ms ease, transform 420ms ease;
+/* Hide-then-reveal only when scripting is available; browsers with JS
+   disabled render content immediately. The delayed keyframe is a failsafe
+   that reveals content even if main.js never loads. */
+@media (scripting: enabled) {
+  .fade-up {
+    opacity: 0;
+    transform: translateY(var(--fade-distance));
+    transition: opacity 420ms ease, transform 420ms ease;
+    animation: fade-up-failsafe 420ms ease 1.4s forwards;
+  }
 }
 
 .fade-up.is-visible {
   opacity: 1;
   transform: translateY(0);
+  animation: none;
+}
+
+@keyframes fade-up-failsafe {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .sr-only {
