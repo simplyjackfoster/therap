@@ -237,12 +237,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if (portalUrl && portalLink) {
     portalLink.setAttribute('href', portalUrl);
     portalLink.addEventListener('click', () => trackEvent('portal_visit'));
-
-    if (window.location.pathname.endsWith('intake.html')) {
-      window.setTimeout(() => {
-        window.location.assign(portalUrl);
-      }, 800);
-    }
   }
 
   if (contactForms.length && body.dataset.contactEndpoint) {
