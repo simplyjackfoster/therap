@@ -9,6 +9,8 @@
   --color-muted: #5a6b63;
   --color-border: rgba(79, 111, 105, 0.18);
   --color-focus: rgba(79, 111, 105, 0.55);
+  --color-notice-ink: #2c3e37;
+  --color-notice-ink-on-dark: #eef3f0;
   --gradient-hero: linear-gradient(135deg, rgba(103, 135, 123, 0.85), rgba(182, 204, 196, 0.75));
   --font-heading: "Lora", "Merriweather", serif;
   --font-body: "Open Sans", "Helvetica Neue", Arial, sans-serif;
@@ -513,8 +515,15 @@ ol {
   padding: var(--space-sm) var(--space-md);
   background: rgba(111, 140, 123, 0.08);
   margin: 0 0 var(--space-md);
-  color: #ccd2d0;
+  color: var(--color-notice-ink);
   border-radius: var(--radius-md);
+}
+
+/* Notices inside the dark hero panel need light ink instead. */
+.hero__content .notice {
+  color: var(--color-notice-ink-on-dark);
+  border-left-color: var(--color-accent);
+  background: rgba(21, 37, 32, 0.35);
 }
 
 .notice p {
