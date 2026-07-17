@@ -491,7 +491,7 @@ ol {
 
 .list-inline li {
   background: rgba(111, 140, 123, 0.12);
-  color: var(--color-primary-dark);
+  color: #47635e;
   padding: 0.5rem 1rem;
   border-radius: 999px;
   font-size: 0.9rem;
@@ -632,6 +632,14 @@ ol {
   color: inherit;
   display: inline-block;
   padding: 0.15rem 0;
+}
+
+/* Global p/ul rules paint muted ink; on the dark footer that fell to
+   2.62:1. Everything in the footer inherits its light foreground. */
+.footer p,
+.footer ul,
+.footer ol {
+  color: inherit;
 }
 
 .footer__inner {
