@@ -8,7 +8,7 @@
   --color-text: #1f2a26;
   --color-muted: #5a6b63;
   --color-border: rgba(79, 111, 105, 0.18);
-  --color-focus: rgba(79, 111, 105, 0.55);
+  --color-focus: #35524a;
   --color-notice-ink: #2c3e37;
   --color-notice-ink-on-dark: #eef3f0;
   --gradient-hero: linear-gradient(135deg, rgba(103, 135, 123, 0.85), rgba(182, 204, 196, 0.75));
