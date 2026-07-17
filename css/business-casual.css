@@ -73,6 +73,12 @@ select:focus-visible {
   outline-offset: 4px;
 }
 
+/* On the dark hero panel the ring sits over dark glass; use light ink. */
+.hero__content a:focus-visible,
+.hero__content button:focus-visible {
+  outline-color: var(--color-notice-ink-on-dark);
+}
+
 a:hover,
 a:focus {
   color: var(--color-primary-dark);
