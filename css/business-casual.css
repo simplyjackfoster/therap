@@ -11,6 +11,8 @@
   --color-focus: #35524a;
   --color-notice-ink: #2c3e37;
   --color-notice-ink-on-dark: #eef3f0;
+  --color-cta-bg: #4f6f69;
+  --color-cta-ink: #ffffff;
   --gradient-hero: linear-gradient(135deg, rgba(103, 135, 123, 0.85), rgba(182, 204, 196, 0.75));
   --font-heading: "Lora", "Merriweather", serif;
   --font-body: "Open Sans", "Helvetica Neue", Arial, sans-serif;
@@ -318,14 +320,20 @@ ol {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  background: #fff;
-  color: var(--color-primary-dark);
+  background: var(--color-cta-bg);
+  color: var(--color-cta-ink);
   font-weight: 700;
   border-radius: 999px;
   padding: 0.7rem 1.4rem;
   border: 1px solid transparent;
   text-decoration: none;
   transition: transform var(--transition-base), box-shadow var(--transition-base), background var(--transition-base);
+}
+
+/* Inside the dark hero panel a white pill has the stronger contrast. */
+.hero__content .button:not(.button--ghost):not(.button--outline) {
+  background: #fff;
+  color: var(--color-primary-dark);
 }
 
 .button:hover,
