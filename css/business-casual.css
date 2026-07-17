@@ -1,3 +1,20 @@
+/* Self-hosted variable fonts (latin subset; formerly loaded from Google Fonts). */
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/Lora-latin-var.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("../fonts/OpenSans-latin-var.woff2") format("woff2");
+}
+
 :root {
   --color-background: #f7f5f1;
   --color-surface: rgba(255, 255, 255, 0.95);
