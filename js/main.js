@@ -33,10 +33,10 @@ document.addEventListener('DOMContentLoaded', () => {
     'priceRange': '$$',
     'address': {
       '@type': 'PostalAddress',
-      'streetAddress': '101 W. Kirkwood Avenue, Suite 222',
+      'streetAddress': '3802 E 3rd St, Suite 111',
       'addressLocality': 'Bloomington',
       'addressRegion': 'IN',
-      'postalCode': '47404',
+      'postalCode': '47401',
       'addressCountry': 'US'
     },
     'geo': {
