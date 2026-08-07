@@ -323,7 +323,19 @@ ol {
   box-shadow: var(--shadow-soft);
   object-fit: cover;
   width: 100%;
+  /* The width/height HTML attributes otherwise pin height and defeat the
+     aspect-ratio, distorting the crop on narrow screens. */
+  height: auto;
   aspect-ratio: 4 / 5;
+}
+
+/* Keep the subject in frame when the 4:5 crop trims the source photo. */
+.hero__image--face-right {
+  object-position: 70% 50%;
+}
+
+.hero__image--face-top {
+  object-position: 50% 12%;
 }
 
 .badge {
