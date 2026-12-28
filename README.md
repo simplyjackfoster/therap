@@ -6,6 +6,8 @@ A responsive, accessibility-first marketing site for Teresa R. Foster’s counse
 
 - **Global content** lives in static HTML files at the project root (e.g., `index.html`, `counseling.html`). Each page reuses the same header/footer structure for consistency.
 - Update copy within the existing semantic structure (headings, paragraphs, lists) to preserve accessibility and SEO.
+- All styles are in `css/site.css`, with colours, type and spacing at the top. Page sections use its shared pieces (`split`, `steps`, `facts`, `offers`, `doc`, `invite`).
+- The header and footer are repeated in every HTML file. Change them in all 14 together.
 - When adding imagery, place optimized assets in `img/` and include descriptive `alt` text. Prefer WebP/AVIF; include JPEG fallbacks if necessary.
 - Licensure details and NAP (name, address, phone) appear in the footer and JSON-LD. Update all instances together to keep Google Business Profile data in sync.
 
@@ -26,8 +28,8 @@ A responsive, accessibility-first marketing site for Teresa R. Foster’s counse
 ## Client portal configuration
 
 - Set `data-portal-url` on `<body>` to the IntakeQ (or other HIPAA-compliant) portal URL.
-- `intake.html` auto-redirects to the portal and exposes a button as fallback.
-- On `contact.html`, set `data-contact-endpoint` to a mailto link or secure form endpoint. The default builds a mailto message to `tfosterlcsw@gmail.com` and reminds visitors not to include PHI.
+- `intake.html` has the button that opens the portal. It does not redirect by itself.
+- On `contact.html`, set `data-contact-endpoint` to a mailto link or secure form endpoint. The default opens a ready-to-send message to `tfosterlcsw@gmail.com` in the visitor's email app and reminds them not to include PHI. Nothing is sent until they press Send there.
 
 ## Performance & QA
 

@@ -65,207 +65,192 @@
     </script>
 
 
-    <link rel="preload" as="font" href="fonts/OpenSans-latin-var.woff2" type="font/woff2" crossorigin>
-    <link rel="preload" as="font" href="fonts/Lora-latin-var.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="fonts/SchibstedGrotesk-latin-var.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="fonts/Newsreader-latin-var.woff2" type="font/woff2" crossorigin>
     <link rel="icon" href="img/favicon-64.png" type="image/png" sizes="64x64">
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/business-casual.css">
+    <link rel="stylesheet" href="css/site.css">
     <script defer src="js/main.js"></script>
 </head>
 
 <body data-portal-url="https://care.headway.co/providers/teresa-foster?utm_source=pem&utm_medium=direct_link&utm_campaign=101573" data-cta-variants='{"a":"Book a 20-min consultation","b":"Schedule your 20-min consultation"}'>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header class="header" role="banner">
-        <div class="header__inner">
-            <div class="brand">
-                <p class="brand__name">Teresa R. Foster, L.C.S.W.</p>
-                <p class="brand__tagline">Transparent pricing for counseling &amp; coaching</p>
-            </div>
+    <header class="header">
+        <div class="wrap header__inner">
+            <a class="brand" href="index.html">
+                <span class="brand__name">Teresa R. Foster, L.C.S.W.</span>
+                <span class="brand__tagline">Counseling and coaching in Bloomington, Indiana</span>
+            </a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
                     <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
                 </svg>
                 Menu
             </button>
-            <nav class="nav" aria-label="Primary">
-                <ul id="site-navigation" class="nav__list">
-                    <li><a class="nav__link" href="index.html">Home</a></li>
+            <nav class="nav" id="site-navigation" aria-label="Primary">
+                <ul class="nav__list">
                     <li><a class="nav__link" href="counseling.html">Counseling</a></li>
                     <li><a class="nav__link" href="coaching.html">Coaching</a></li>
-                    <li><a class="nav__link" href="about.html">About Teresa</a></li>
-                    <li><a class="nav__link" href="fees-insurance.html" aria-current="page">Fees &amp; Insurance</a></li>
+                    <li><a class="nav__link" href="about.html">About</a></li>
+                    <li><a class="nav__link" href="fees-insurance.html" aria-current="page">Fees</a></li>
                     <li><a class="nav__link" href="resources.html">Resources</a></li>
-                    <li><a class="nav__link" href="contact.html">Contact / Book</a></li>
+                    <li><a class="nav__link" href="intake.html">Client portal</a></li>
+                    <li><a class="nav__link nav__link--book" href="contact.html">Book a consultation</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <a class="mobile-cta" href="contact.html#consultation" data-track-event="book_consult_click">Book a 20-min consultation</a>
-
-    <section class="hero">
-        <div class="hero__inner">
-            <div class="hero__content fade-up" data-observe>
-                <span class="hero__eyebrow">Investment</span>
-                <h1 class="hero__title">Clear, upfront information about fees and insurance.</h1>
-                <p class="hero__subtitle">You deserve transparency. Below you’ll find rates for counseling and coaching, ways to use insurance, and details about Good Faith Estimates under the No Surprises Act.</p>
-                <div class="hero__actions">
-                    <a class="button" href="contact.html#consultation" data-track-event="book_consult_click" data-ab-test="book-cta">Book a 20-min consultation</a>
+    <main id="main-content">
+        <section class="page-head">
+            <div class="wrap page-head__inner">
+                <div class="page-head__text">
+                    <h1>Fees and insurance</h1>
+                    <p class="lede">You deserve transparency. Below you’ll find rates for counseling and coaching, ways to use insurance, and details about Good Faith Estimates under the No Surprises Act.</p>
                 </div>
             </div>
-            <div class="hero__media fade-up" data-observe>
-                <picture>
-                    <source srcset="img/conemara.webp" type="image/webp">
-                    <img class="hero__image" src="img/conemara.jpg" alt="A calm blue lake beneath green mountains" width="900" height="573" loading="eager" fetchpriority="high">
-                </picture>
-            </div>
-        </div>
-    </section>
-
-    <main class="main" id="main-content">
-        <section class="section fade-up" data-observe>
-            <span class="section__eyebrow">Counseling fees</span>
-            <h2>Session rates for therapy</h2>
-            <table class="table" role="grid">
-                <thead>
-                    <tr>
-                        <th scope="col">Service</th>
-                        <th scope="col">Duration</th>
-                        <th scope="col">Rate</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Initial intake</td>
-                        <td>90 minutes</td>
-                        <td>$130</td>
-                    </tr>
-                    <tr>
-                        <td>Individual therapy</td>
-                        <td>55 minutes</td>
-                        <td>$120</td>
-                    </tr>
-                </tbody>
-            </table>
-            <p class="notice">Limited sliding-scale spots are available for counseling clients based on financial need. Please inquire during the consultation call.</p>
         </section>
 
-        <section class="section fade-up" data-observe>
-            <span class="section__eyebrow">Coaching fees</span>
-            <h2>Investment for coaching packages</h2>
-            <p>Coaching is billed separately from therapy and is not eligible for insurance reimbursement.</p>
-            <ul class="footer__list">
-                <li>The Alignment Starter: Four 60-minute sessions over eight weeks — $875</li>
-                <li>The Transition Reset: Five 60-minute sessions over ten weeks — $1,050</li>
-                <li>Small Steps → Big Shifts: Six 60-minute sessions over three months — $1,200</li>
-                <li>Pathfinding + Decision Clarity: Three 75-minute sessions across six weeks — $750</li>
-                <li>Sustained Growth Support: Two sessions each month with email support — $450/month</li>
-            </ul>
-        </section>
-
-        <section class="section fade-up" data-observe>
-            <span class="section__eyebrow">Insurance &amp; payment</span>
-            <h2>Using insurance or health accounts</h2>
-            <div class="grid-two">
-                <div>
-                    <p>I am an in-network provider with Anthem/Blue Cross/Blue Shield, United Healthcare, and Medicare. For other insurers I can provide a superbill for potential out-of-network reimbursement. Payment is due at the time of service via credit card, HSA, or FSA.</p>
-                    <p>Please contact your insurer to confirm mental health benefits, deductible status, and telehealth coverage prior to your first session. Coaching services are self-pay only.</p>
-                </div>
-                <div>
-                    <div class="card">
-                        <h3>Questions to ask your insurer</h3>
-                        <ul class="card__list">
-                            <li>
-                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                                    <path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                                Do I have benefits for outpatient psychotherapy with CPT codes 90791 and 90837?
-                            </li>
-                            <li>
-                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                                    <path d="M12 3l6 3v6l-6 3-6-3V6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
-                                </svg>
-                                What is my deductible, copay, or coinsurance?
-                            </li>
-                            <li>
-                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                                    <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                                </svg>
-                                Are telehealth sessions covered when I am located in Indiana?
-                            </li>
-                        </ul>
+        <section class="section">
+            <div class="wrap split">
+                <h2>Therapy fees</h2>
+                <div class="stack">
+                    <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr><th scope="col">Service</th><th scope="col">Duration</th><th scope="col">Rate</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">Initial intake</th><td>90 minutes</td><td>$130</td></tr>
+                            <tr><th scope="row">Individual therapy</th><td>55 minutes</td><td>$120</td></tr>
+                        </tbody>
+                    </table>
                     </div>
+                    <p class="note">Limited sliding-scale spots are available for counseling clients based on financial need. Please inquire during the consultation.</p>
                 </div>
             </div>
         </section>
 
-        <section class="section fade-up" data-observe>
-            <span class="section__eyebrow">Good Faith Estimate</span>
-            <h2>Your rights under the No Surprises Act</h2>
-            <p>You have the right to receive a Good Faith Estimate (GFE) explaining how much your medical and mental health care is expected to cost. This applies to clients who are uninsured or who choose self-pay. You will receive a written GFE at least one business day before your scheduled service and can request an updated estimate at any time.</p>
-            <p>If you receive a bill that is at least $400 more than your GFE, you may dispute the bill. For questions, visit <a href="https://www.cms.gov/nosurprises" rel="noopener" target="_blank">CMS No Surprises Act resources</a> or call (800) 985-3059.</p>
-            <div class="hero__actions">
-                <a class="button" href="gfe-notice.html">Read the full GFE policy</a>
+        <section class="section section--tint">
+            <div class="wrap pair">
+                <div class="stack">
+                    <h2>Insurance and payment</h2>
+                    <p>I am an in-network provider with:</p>
+                    <ul class="list">
+                        <li>Anthem/Blue Cross/Blue Shield</li>
+                        <li>United Healthcare</li>
+                        <li>Medicare</li>
+                    </ul>
+                    <p>For other insurers I can provide a superbill for potential out-of-network reimbursement. Payment is due at the time of service via credit card, HSA, or FSA.</p>
+                </div>
+                <div class="stack">
+                    <h2>Questions to ask your insurer</h2>
+                    <p>Please contact your insurer to confirm mental health benefits, deductible status, and telehealth coverage prior to your first session.</p>
+                    <ul class="list">
+                        <li>Do I have benefits for outpatient psychotherapy with CPT codes 90791 and 90837?</li>
+                        <li>What is my deductible, copay, or coinsurance?</li>
+                        <li>Are telehealth sessions covered when I am located in Indiana?</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
-        <section class="section fade-up" data-observe>
-            <span class="section__eyebrow">Need more information?</span>
-            <h2>I’m happy to help</h2>
-            <div class="hero__actions">
-                <a class="button" href="contact.html#consultation" data-track-event="book_consult_click" data-ab-test="book-cta">Book a 20-min consultation</a>
-                <a class="button button--outline" href="mailto:tfosterlcsw@gmail.com">Email billing questions</a>
+        <section class="section">
+            <div class="wrap split">
+                <div class="stack">
+                    <h2>Coaching package fees</h2>
+                    <p class="soft">Coaching is billed separately from therapy and is not eligible for insurance reimbursement. Coaching services are self-pay only. Payment plans are available.</p>
+                    <p class="soft">Coaching is not mental health treatment.</p>
+                    <a class="text-link" href="coaching.html">See coaching options</a>
+                </div>
+                <div class="table-wrap">
+                <table class="table table--packages">
+                    <thead>
+                        <tr><th scope="col">Package</th><th scope="col">Sessions</th><th scope="col">Price</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">The Alignment Starter</th><td>Four sessions, 60&nbsp;minutes each,<br>over eight weeks</td><td>$875</td></tr>
+                        <tr><th scope="row">The Transition Reset</th><td>Five sessions, 60&nbsp;minutes each,<br>over ten weeks</td><td>$1,050</td></tr>
+                        <tr><th scope="row">Small Steps → Big Shifts</th><td>Six sessions, 60&nbsp;minutes each,<br>over three months</td><td>$1,200</td></tr>
+                        <tr><th scope="row">Pathfinding + Decision Clarity</th><td>Three sessions, 75&nbsp;minutes each,<br>over six weeks</td><td>$750</td></tr>
+                        <tr><th scope="row">Sustained Growth Support</th><td>Two sessions, with email support,<br>each month</td><td>$450<wbr><span class="small">/month</span></td></tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--tint">
+            <div class="wrap split">
+                <h2>Good Faith Estimates and the No Surprises Act</h2>
+                <div class="stack">
+                    <p>You have the right to receive a Good Faith Estimate (GFE) explaining how much your medical and mental health care is expected to cost. This applies to clients who are uninsured or who choose self-pay. You will receive a written GFE at least one business day before your scheduled service and can request an updated estimate at any time.</p>
+                    <p>If you receive a bill that is at least $400 more than your GFE, you may dispute the bill. For questions, visit <a href="https://www.cms.gov/nosurprises" rel="noopener" target="_blank">CMS No Surprises Act resources</a> or call <a href="tel:+18009853059">(800) 985-3059</a>.</p>
+                    <a class="text-link" href="gfe-notice.html">Read the full GFE policy</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="invite">
+            <div class="wrap">
+                <h2>Start with a free <span class="nb">20-minute</span> consultation</h2>
+                <p>We'll talk through your goals, whether we're a good fit, and what comes next. Please keep private health details out of email.</p>
+                <div class="actions">
+                    <a class="button" href="contact.html" data-track-event="book_consult_click" data-ab-test="book-cta">Book a 20-min consultation</a>
+                    <a class="text-link" href="mailto:tfosterlcsw@gmail.com">Email billing questions</a>
+                </div>
             </div>
         </section>
     </main>
 
-    <footer class="footer" role="contentinfo">
-        <div class="footer__inner">
+    <footer class="footer">
+        <div class="footer__crisis">
+            <div class="wrap">
+                <p>In a crisis? Call or text <a href="tel:988">988</a>, or call <a href="tel:911">911</a>. <a href="resources.html">More crisis lines</a>. Email is not monitored 24/7.</p>
+            </div>
+        </div>
+        <div class="wrap">
             <div class="footer__grid">
                 <div>
-                    <p class="footer__title">Practice</p>
-                    <div class="footer__nap">
-                        <span>Teresa R. Foster, L.C.S.W.</span>
-                        <span>3802 E 3rd St, Suite 111</span>
-                        <span>Bloomington, IN 47401</span>
+                    <p class="footer__title">Office</p>
+                    <address>
+                        3802 E 3rd St, Suite 111<br>
+                        Bloomington, IN 47401<br>
                         <a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@gmail.com</a>
-                    </div>
+                    </address>
+                    <p><a href="https://www.google.com/maps/place/Teresa+R.+Foster,+L.C.S.W./@39.166625,-86.534531,17z" rel="noopener" target="_blank">Google Business Profile</a></p>
                 </div>
                 <div>
                     <p class="footer__title">Hours</p>
-                    <ul class="footer__list" aria-label="Office hours">
-                        <li>Monday – Thursday: 9:00 a.m. – 5:00 p.m.</li>
-                    </ul>
-                    <p class="footer__title">Service area</p>
+                    <p>Monday to Thursday<br>9:00 a.m. to 5:00 p.m.</p>
                     <p>In-person in Bloomington and telehealth for adults located in Indiana.</p>
                 </div>
                 <div>
-                    <p class="footer__title">Compliance &amp; resources</p>
+                    <p class="footer__title">For clients</p>
                     <ul class="footer__list">
-                        <li><a href="privacy.html">Privacy</a></li>
-                        <li><a href="terms.html">Terms of Use</a></li>
-                        <li><a href="gfe-notice.html">Good Faith Estimate Notice</a></li>
-                        <li><a href="accessibility.html">Accessibility Statement</a></li>
+                        <li><a href="intake.html">Client portal</a></li>
                         <li><a href="telehealth.html">Telehealth</a></li>
-                        <li><a href="licensure.html">Licensure &amp; Credentials</a></li>
+                        <li><a href="gfe-notice.html">Good Faith Estimate</a></li>
+                        <li><a href="licensure.html">Licensure and credentials</a></li>
                     </ul>
                 </div>
                 <div>
-                    <p class="footer__title">Stay connected</p>
+                    <p class="footer__title">Policies</p>
                     <ul class="footer__list">
-                        <li><a href="https://www.google.com/maps/place/Teresa+R.+Foster,+L.C.S.W./@39.166625,-86.534531,17z" rel="noopener" target="_blank">Google Business Profile</a></li>
-                        <li><a href="resources.html">Resources &amp; crisis support</a></li>
-                        <li><a href="intake.html">Client portal</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="terms.html">Terms of use</a></li>
+                        <li><a href="accessibility.html">Accessibility</a></li>
                     </ul>
                 </div>
             </div>
-            <p class="footer__disclaimer">Content is for educational purposes and does not replace individualized mental health or medical care. No outcomes are guaranteed. In an emergency, call 911 or 988.</p>
-            <div class="footer__bottom">
-                <span>&copy; <span id="current-year"></span> Teresa R. Foster, L.C.S.W. All rights reserved.</span>
-                <span>NPI 1477952109</span>
+            <div class="footer__legal">
+                <p>Content is for educational purposes and does not replace individualized mental health or medical care. No outcomes are guaranteed. In an emergency, call 911 or 988.</p>
+                <p>&copy; <span id="current-year">2026</span> Teresa R. Foster, L.C.S.W. All rights reserved. NPI 1477952109</p>
             </div>
         </div>
     </footer>
+
+    <a class="button mobile-cta" href="contact.html" data-track-event="book_consult_click">Book a 20-min consultation</a>
 
 </body>
 

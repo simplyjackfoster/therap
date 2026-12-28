@@ -65,72 +65,179 @@
     </script>
 
 
-    <link rel="preload" as="font" href="fonts/OpenSans-latin-var.woff2" type="font/woff2" crossorigin>
-    <link rel="preload" as="font" href="fonts/Lora-latin-var.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="fonts/SchibstedGrotesk-latin-var.woff2" type="font/woff2" crossorigin>
+    <link rel="preload" as="font" href="fonts/Newsreader-latin-var.woff2" type="font/woff2" crossorigin>
     <link rel="icon" href="img/favicon-64.png" type="image/png" sizes="64x64">
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-    <link rel="stylesheet" href="css/business-casual.css">
+    <link rel="stylesheet" href="css/site.css">
     <script defer src="js/main.js"></script>
 </head>
 
-<body data-portal-url="https://care.headway.co/providers/teresa-foster?utm_source=pem&utm_medium=direct_link&utm_campaign=101573" data-cta-variants='{"a":"Book a 20-min consultation","b":"Schedule your 20-min consultation"}'>
+<body class="has-scene has-scene--meadow" data-portal-url="https://care.headway.co/providers/teresa-foster?utm_source=pem&utm_medium=direct_link&utm_campaign=101573" data-cta-variants='{"a":"Book a 20-min consultation","b":"Schedule your 20-min consultation"}'>
     <a class="skip-link" href="#main-content">Skip to main content</a>
-    <header class="header" role="banner">
-        <div class="header__inner">
-            <div class="brand">
-                <p class="brand__name">Teresa R. Foster, L.C.S.W.</p>
-                <p class="brand__tagline">Coaching for the next version of your life and work</p>
-            </div>
+    <header class="header">
+        <div class="wrap header__inner">
+            <a class="brand" href="index.html">
+                <span class="brand__name">Teresa R. Foster, L.C.S.W.</span>
+                <span class="brand__tagline">Counseling and coaching in Bloomington, Indiana</span>
+            </a>
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
                     <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
                 </svg>
                 Menu
             </button>
-            <nav class="nav" aria-label="Primary">
-                <ul id="site-navigation" class="nav__list">
-                    <li><a class="nav__link" href="index.html">Home</a></li>
+            <nav class="nav" id="site-navigation" aria-label="Primary">
+                <ul class="nav__list">
                     <li><a class="nav__link" href="counseling.html">Counseling</a></li>
                     <li><a class="nav__link" href="coaching.html" aria-current="page">Coaching</a></li>
-                    <li><a class="nav__link" href="about.html">About Teresa</a></li>
-                    <li><a class="nav__link" href="fees-insurance.html">Fees &amp; Insurance</a></li>
+                    <li><a class="nav__link" href="about.html">About</a></li>
+                    <li><a class="nav__link" href="fees-insurance.html">Fees</a></li>
                     <li><a class="nav__link" href="resources.html">Resources</a></li>
-                    <li><a class="nav__link" href="contact.html">Contact / Book</a></li>
+                    <li><a class="nav__link" href="intake.html">Client portal</a></li>
+                    <li><a class="nav__link nav__link--book" href="contact.html">Book a consultation</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
-    <a class="mobile-cta" href="contact.html#consultation" data-track-event="book_consult_click">Book a 20-min consultation</a>
-
-    <section class="hero">
-        <div class="hero__inner">
-            <div class="hero__content fade-up" data-observe>
-                <span class="hero__eyebrow">Coaching for your next chapter</span>
-                <h1 class="hero__title">Design a grounded, values-aligned path forward.</h1>
-                <p class="hero__subtitle">Coaching with Teresa R. Foster blends reflective inquiry, compassionate accountability, and practical strategy. Together we create rhythms that sustain your wellbeing, relationships, and creativity.</p>
-                <div class="hero__actions">
-                    <a class="button" href="contact.html#consultation" data-track-event="book_consult_click" data-ab-test="book-cta">Book a 20-min consultation</a>
+    <main id="main-content">
+        <section class="scene scene--meadow">
+            <div class="wrap scene__text stack">
+                    <h1>Coaching to design a grounded, <em>values-aligned</em> path forward.</h1>
+                    <p class="lede">Coaching with Teresa R. Foster blends reflective inquiry, compassionate accountability, and practical strategy. Together we create rhythms that sustain your wellbeing, relationships, and creativity.</p>
+                    <p>Coaching is available virtually to clients located in states where coaching is permitted. It is not mental health treatment.</p>
+                    <div class="actions">
+                        <a class="button" href="contact.html" data-track-event="book_consult_click" data-ab-test="book-cta">Book a 20-min consultation</a>
+                    </div>
                 </div>
-                <p class="notice" role="note">Coaching is collaborative personal/professional development. It is not psychotherapy or a substitute for mental health treatment. If you need therapy, please visit the <a href="counseling.html">counseling page</a>.</p>
-            </div>
-            <div class="hero__media fade-up" data-observe>
-                <picture>
-                    <source srcset="img/slide-2.webp" type="image/webp">
-                    <img class="hero__image" src="img/slide-2.jpg" alt="Downtown Bloomington courthouse square at sunset, ringed by strings of lights" width="900" height="506" loading="eager" fetchpriority="high">
-                </picture>
-            </div>
-        </div>
-    </section>
+            <picture class="scene__photo">
+                <source media="(max-width: 720px)" srcset="img/afternoon-meadow-tall.webp" type="image/webp">
+                <source srcset="img/afternoon-meadow.webp" type="image/webp">
+                <img src="img/afternoon-meadow.jpg" alt="Late sun over golden grass and rolling farmland" width="1800" height="956" fetchpriority="high">
+            </picture>
+        </section>
 
-    <main class="main" id="main-content">
-        <section class="section fade-up" data-observe>
-            <span class="section__eyebrow">Coaching pillars</span>
-            <h2>For people ready to step into the next version of themselves</h2>
-            <div class="grid-two">
-                <div>
+        <section class="section">
+            <div class="wrap split">
+                <h2>Who coaching is for</h2>
+                <div class="stack">
+                    <p class="lede">For people ready to step into the next version of themselves.</p>
                     <p>Coaching is individualized for people stepping into what’s next professionally or personally. Through reflective exercises and real-world action, we create a path that aligns with your capacity, values, and the life you’re building.</p>
-                    <ul class="list-inline" aria-label="Coaching themes">
+                    <p class="note" role="note">Coaching is collaborative personal/professional development. It is not psychotherapy or a substitute for mental health treatment. If you need therapy, please visit the <a href="counseling.html">counseling page</a>.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="packages">
+            <div class="wrap stack">
+                <h2>Coaching packages</h2>
+                <p class="lede">Select a format that supports your goals.</p>
+                <p class="note">Coaching fees are not eligible for insurance reimbursement. Payment plans are available. Sliding-scale therapy is reserved for counseling clients and follows a separate process.</p>
+                <ul class="offers">
+                    <li>
+                        <div class="stack">
+                            <div>
+                                <h3>The Alignment Starter</h3>
+                                <p class="offers__detail">Foundations Package</p>
+                            </div>
+                            <p>A space to get grounded, understand patterns, and build capacity for intentional change. This is ideal for someone who knows something needs to shift, but isn’t sure where to begin.</p>
+                        </div>
+                        <div>
+                            <div class="offers__price">$875</div>
+                            <p class="offers__detail">Four 60-minute sessions</p>
+                            <p class="offers__detail">Over eight weeks</p>
+                            <p class="offers__detail">Includes session notes + personalized practices</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="stack">
+                            <div>
+                                <h3>The Transition Reset</h3>
+                                <p class="offers__detail">Reset Package</p>
+                            </div>
+                            <p>A focused container for people in a life or career crossroads. We clarify values, explore options, and map next-step experiments rooted in purpose rather than pressure.</p>
+                        </div>
+                        <div>
+                            <div class="offers__price">$1,050</div>
+                            <p class="offers__detail">Five 60-minute sessions</p>
+                            <p class="offers__detail">Over ten weeks</p>
+                            <p class="offers__detail">Includes between-session accountability check-ins</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="stack">
+                            <div>
+                                <h3>Small Steps → Big Shifts</h3>
+                                <p class="offers__detail">Momentum Package</p>
+                            </div>
+                            <p>A gentle but structured coaching arc for people who want steady progress without feeling overwhelmed. We break goals into doable experiments and review what shifts.</p>
+                        </div>
+                        <div>
+                            <div class="offers__price">$1,200</div>
+                            <p class="offers__detail">Six 60-minute sessions</p>
+                            <p class="offers__detail">Over three months</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="stack">
+                            <div>
+                                <h3>Pathfinding + Decision Clarity</h3>
+                                <p class="offers__detail">Direction Package</p>
+                            </div>
+                            <p>Ideal for someone choosing between opportunities or exploring new identity chapters: career, location, relationships, purpose. Structured decision frameworks + reflective coaching.</p>
+                        </div>
+                        <div>
+                            <div class="offers__price">$750</div>
+                            <p class="offers__detail">Three 75-minute sessions</p>
+                            <p class="offers__detail">Over six weeks</p>
+                            <p class="offers__detail">Includes optional journaling prompts + integration week</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="stack">
+                            <div>
+                                <h3>Sustained Growth Support</h3>
+                                <p class="offers__detail">Deepening Package</p>
+                            </div>
+                            <p>For clients who complete a sprint and want continued guidance without a retainer. Keeps momentum, integrates new habits, and deepens confidence in direction.</p>
+                        </div>
+                        <div>
+                            <div class="offers__price">$450/month</div>
+                            <p class="offers__detail">Two sessions each month</p>
+                            <p class="offers__detail">Monthly, cancel anytime with 30 days’ notice</p>
+                            <p class="offers__detail">Includes email support</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section section--tint">
+            <div class="wrap split">
+                <h2>How coaching unfolds</h2>
+                <ol class="steps">
+                    <li>
+                        <h3>Discovery</h3>
+                        <p>We begin with a 20-minute consultation to clarify needs, confirm scope, and choose the package that fits.</p>
+                    </li>
+                    <li>
+                        <h3>Design</h3>
+                        <p>The first session maps values, vision, and obstacles. We outline experiments and metrics for momentum.</p>
+                    </li>
+                    <li>
+                        <h3>Integration</h3>
+                        <p>Each meeting closes with commitments and check-ins. We track energy, celebrate growth, and adjust as needed.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="wrap pair">
+                <div class="stack">
+                    <h2>Coaching themes</h2>
+                    <ul class="list" aria-label="Coaching themes">
                         <li>Leadership transitions</li>
                         <li>Burnout recovery plans</li>
                         <li>Values &amp; boundary work</li>
@@ -138,149 +245,77 @@
                         <li>Strategic communication</li>
                     </ul>
                 </div>
-                <div>
-                    <div class="card">
-                        <h3>How coaching differs from therapy</h3>
-                        <p>Coaching focuses on present and future goals, while therapy addresses mental health diagnoses, trauma processing, and clinical concerns.</p>
-                        <ul class="card__list">
-                            <li>
-                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                                    <path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                                </svg>
-                                Goal-oriented accountability and experiments
-                            </li>
-                            <li>
-                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                                    <path d="M12 3l6 3v6l-6 3-6-3V6z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
-                                </svg>
-                                Available to clients located in states where coaching is permitted
-                            </li>
-                            <li>
-                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
-                                    <path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-                                </svg>
-                                Referrals provided if therapeutic support becomes necessary
-                            </li>
-                        </ul>
-                    </div>
+                <div class="stack">
+                    <h2>How coaching differs from therapy</h2>
+                    <p>Coaching focuses on present and future goals, while therapy addresses mental health diagnoses, trauma processing, and clinical concerns.</p>
+                    <ul class="list">
+                        <li>Goal-oriented accountability and experiments</li>
+                        <li>Available to clients located in states where coaching is permitted</li>
+                        <li>Referrals provided if therapeutic support becomes necessary</li>
+                    </ul>
                 </div>
             </div>
         </section>
 
-        <section class="section fade-up" data-observe id="packages">
-            <span class="section__eyebrow">Coaching packages</span>
-            <h2>Select a format that supports your goals</h2>
-            <div class="card-grid">
-                <article class="card">
-                    <span class="card__meta">1) Foundations Package</span>
-                    <h3>The Alignment Starter</h3>
-                    <p>Four 60-minute sessions over eight weeks. A space to get grounded, understand patterns, and build capacity for intentional change. This is ideal for someone who knows something needs to shift, but isn’t sure where to begin.</p>
-                    <p><strong>$875</strong> — includes session notes + personalized practices</p>
-                </article>
-                <article class="card">
-                    <span class="card__meta">2) Reset Package</span>
-                    <h3>The Transition Reset</h3>
-                    <p>A focused container for people in a life or career crossroads. We clarify values, explore options, and map next-step experiments rooted in purpose rather than pressure.</p>
-                    <p><strong>$1,050</strong> — Five 60-minute sessions over ten weeks, includes between-session accountability check-ins</p>
-                </article>
-                <article class="card">
-                    <span class="card__meta">3) Momentum Package</span>
-                    <h3>Small Steps → Big Shifts</h3>
-                    <p>A gentle but structured coaching arc for people who want steady progress without feeling overwhelmed. We break goals into doable experiments and review what shifts.</p>
-                    <p><strong>$1,200</strong> — Six 60-minute sessions over three months</p>
-                </article>
-                <article class="card">
-                    <span class="card__meta">4) Direction Package</span>
-                    <h3>Pathfinding + Decision Clarity</h3>
-                    <p>Ideal for someone choosing between opportunities or exploring new identity chapters — career, location, relationships, purpose. Structured decision frameworks + reflective coaching.</p>
-                    <p><strong>$750</strong> — Three 75-minute sessions across six weeks, includes optional journaling prompts + integration week</p>
-                </article>
-                <article class="card">
-                    <span class="card__meta">5) Deepening Package</span>
-                    <h3>Sustained Growth Support</h3>
-                    <p>For clients who complete a sprint and want continued guidance without a retainer. Keeps momentum, integrates new habits, and deepens confidence in direction.</p>
-                    <p><strong>$450/month</strong> — Monthly: 2 sessions + email support, cancel anytime with 30 days’ notice</p>
-                </article>
+        <section class="invite">
+            <div class="wrap">
+                <h2>Explore coaching in a free <span class="nb">20-minute</span> consultation</h2>
+                <p>Prefer email? Reach out at <a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@gmail.com</a>.</p>
+                <div class="actions">
+                    <a class="button" href="contact.html" data-track-event="book_consult_click" data-ab-test="book-cta">Book a 20-min consultation</a>
+                </div>
             </div>
-            <p class="notice">Coaching fees are not eligible for insurance reimbursement. Payment plans are available. Sliding-scale therapy is reserved for counseling clients and follows a separate process.</p>
-        </section>
-
-        <section class="section fade-up" data-observe>
-            <span class="section__eyebrow">Process</span>
-            <h2>How coaching engagements unfold</h2>
-            <div class="card-grid">
-                <article class="card">
-                    <h3>Discovery</h3>
-                    <p>We begin with a 20-minute consultation to clarify needs, confirm scope, and choose the package that fits.</p>
-                </article>
-                <article class="card">
-                    <h3>Design</h3>
-                    <p>The first session maps values, vision, and obstacles. We outline experiments and metrics for momentum.</p>
-                </article>
-                <article class="card">
-                    <h3>Integration</h3>
-                    <p>Each meeting closes with commitments and check-ins. We track energy, celebrate growth, and adjust as needed.</p>
-                </article>
-            </div>
-        </section>
-
-        <section class="section fade-up" data-observe>
-            <span class="section__eyebrow">Next step</span>
-            <h2>Let’s explore coaching together</h2>
-            <div class="hero__actions">
-                <a class="button" href="contact.html#consultation" data-track-event="book_consult_click" data-ab-test="book-cta">Book a 20-min consultation</a>
-            </div>
-            <p class="form__helper">Prefer email? Reach out at <a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@gmail.com</a>.</p>
         </section>
     </main>
 
-    <footer class="footer" role="contentinfo">
-        <div class="footer__inner">
+    <footer class="footer">
+        <div class="footer__crisis">
+            <div class="wrap">
+                <p>In a crisis? Call or text <a href="tel:988">988</a>, or call <a href="tel:911">911</a>. <a href="resources.html">More crisis lines</a>. Email is not monitored 24/7.</p>
+            </div>
+        </div>
+        <div class="wrap">
             <div class="footer__grid">
                 <div>
-                    <p class="footer__title">Practice</p>
-                    <div class="footer__nap">
-                        <span>Teresa R. Foster, L.C.S.W.</span>
-                        <span>3802 E 3rd St, Suite 111</span>
-                        <span>Bloomington, IN 47401</span>
+                    <p class="footer__title">Office</p>
+                    <address>
+                        3802 E 3rd St, Suite 111<br>
+                        Bloomington, IN 47401<br>
                         <a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@gmail.com</a>
-                    </div>
+                    </address>
+                    <p><a href="https://www.google.com/maps/place/Teresa+R.+Foster,+L.C.S.W./@39.166625,-86.534531,17z" rel="noopener" target="_blank">Google Business Profile</a></p>
                 </div>
                 <div>
                     <p class="footer__title">Hours</p>
-                    <ul class="footer__list" aria-label="Office hours">
-                        <li>Monday – Thursday: 9:00 a.m. – 5:00 p.m.</li>
-                    </ul>
-                    <p class="footer__title">Service area</p>
+                    <p>Monday to Thursday<br>9:00 a.m. to 5:00 p.m.</p>
                     <p>Coaching available virtually. Therapy is limited to clients located in Indiana.</p>
                 </div>
                 <div>
-                    <p class="footer__title">Compliance &amp; resources</p>
+                    <p class="footer__title">For clients</p>
                     <ul class="footer__list">
-                        <li><a href="privacy.html">Privacy</a></li>
-                        <li><a href="terms.html">Terms of Use</a></li>
-                        <li><a href="gfe-notice.html">Good Faith Estimate Notice</a></li>
-                        <li><a href="accessibility.html">Accessibility Statement</a></li>
+                        <li><a href="intake.html">Client portal</a></li>
                         <li><a href="telehealth.html">Telehealth</a></li>
-                        <li><a href="licensure.html">Licensure &amp; Credentials</a></li>
+                        <li><a href="gfe-notice.html">Good Faith Estimate</a></li>
+                        <li><a href="licensure.html">Licensure and credentials</a></li>
                     </ul>
                 </div>
                 <div>
-                    <p class="footer__title">Stay connected</p>
+                    <p class="footer__title">Policies</p>
                     <ul class="footer__list">
-                        <li><a href="https://www.google.com/maps/place/Teresa+R.+Foster,+L.C.S.W./@39.166625,-86.534531,17z" rel="noopener" target="_blank">Google Business Profile</a></li>
-                        <li><a href="resources.html">Resources &amp; crisis support</a></li>
-                        <li><a href="intake.html">Client portal</a></li>
+                        <li><a href="privacy.html">Privacy</a></li>
+                        <li><a href="terms.html">Terms of use</a></li>
+                        <li><a href="accessibility.html">Accessibility</a></li>
                     </ul>
                 </div>
             </div>
-            <p class="footer__disclaimer">Coaching outcomes vary and are not guaranteed. This site does not replace individualized mental health, medical, financial, or legal advice.</p>
-            <div class="footer__bottom">
-                <span>&copy; <span id="current-year"></span> Teresa R. Foster, L.C.S.W. All rights reserved.</span>
-                <span>NPI 1477952109</span>
+            <div class="footer__legal">
+                <p>Coaching outcomes vary and are not guaranteed. This site does not replace individualized mental health, medical, financial, or legal advice.</p>
+                <p>&copy; <span id="current-year">2026</span> Teresa R. Foster, L.C.S.W. All rights reserved. NPI 1477952109</p>
             </div>
         </div>
     </footer>
+
+    <a class="button mobile-cta" href="contact.html" data-track-event="book_consult_click">Book a 20-min consultation</a>
 
 </body>
 
