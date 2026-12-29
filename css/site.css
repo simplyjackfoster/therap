@@ -118,6 +118,7 @@ a:hover { color: var(--pine-deep); text-decoration-thickness: 2px; }
    ever exposed, to eyes or to a screen reader. */
 @media (min-width: 720.02px) { .narrow-only { display: none !important; } }
 @media (max-width: 720px) { .wide-only { display: none !important; } }
+@media (max-width: 720px) { .actions .text-link + .text-link { margin-left: 1rem; } }
 
 .stack > * + .actions, .stack > * + .note { margin-top: var(--s4); }
 
@@ -839,7 +840,7 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
   .nav__link:hover { text-decoration: none; }
   .nav__link:active { background: var(--mist); }
   .nav__link[aria-current="page"] { text-decoration: none; }
-  .nav__link[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; background: var(--grass); }
+  .nav__link[aria-current="page"]:not(.nav__link--book)::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; background: var(--grass); }
   .nav__list > li:nth-child(5) { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line-strong); }
   .nav__crisis { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 16px; margin: 8px calc(-1 * var(--gutter)) 0; padding: 6px var(--gutter); background: var(--mist); font-size: 0.9375rem; line-height: 1.35; }
   .nav__crisis a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
@@ -853,7 +854,7 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
   .nav__list > li:nth-child(-n + 4) > .nav__link { min-height: 48px; }
   .nav__list > li:nth-child(5) { margin-top: 0; padding-top: 0; border-top: 0; }
   .nav__list > li > .nav__link:not(.nav__link--book) { margin-inline: 0; padding-inline: 0; }
-  .nav__link[aria-current="page"]::before { left: -14px; }
+  .nav__link[aria-current="page"]:not(.nav__link--book)::before { left: -14px; }
   .nav__crisis { margin: 0 -16px; padding-inline: 16px; }
   .nav .nav__link--book { min-height: 48px; margin-top: 8px; }
 }

@@ -1,15 +1,24 @@
+// @ts-check
+// Plain JavaScript: editors read the type comments and point out mistakes. Nothing is built.
+
+/** @typedef {Window & { dataLayer?: unknown[], gtag?: (...args: unknown[]) => void }} AnalyticsWindow */
+
 document.addEventListener('DOMContentLoaded', () => {
-  window.dataLayer = window.dataLayer || [];
-  window.gtag =
-    window.gtag ||
+  /** @type {AnalyticsWindow} */
+  const page = window;
+  page.dataLayer = page.dataLayer || [];
+  page.gtag =
+    page.gtag ||
     function gtag() {
-      window.dataLayer.push(arguments);
+      page.dataLayer.push(arguments);
     };
 
   const body = document.body;
+  /** @type {HTMLElement | null} */
   const navToggle = document.querySelector('.nav-toggle');
   const navList = document.getElementById('site-navigation');
   const mobileCta = document.querySelector('.mobile-cta .button');
+  /** @type {NodeListOf<HTMLFormElement>} */
   const contactForms = document.querySelectorAll('[data-contact-form]');
   const portalLink = document.getElementById('portal-link');
 
@@ -37,8 +46,8 @@ document.addEventListener('DOMContentLoaded', () => {
       document.head.appendChild(gtagScript);
     }
 
-    window.gtag('js', new Date());
-    window.gtag('config', analyticsId, {
+    page.gtag('js', new Date());
+    page.gtag('config', analyticsId, {
       anonymize_ip: true,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
@@ -88,8 +97,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   const trackEvent = (name, params = {}) => {
-    if (window.gtag && analyticsId && analyticsId !== 'G-XXXXXXXXXX') {
-      window.gtag('event', name, { ...params, page_location: window.location.href });
+    if (page.gtag && analyticsId && analyticsId !== 'G-XXXXXXXXXX') {
+      page.gtag('event', name, { ...params, page_location: window.location.href });
     }
   };
 
@@ -125,17 +134,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     document.addEventListener('click', (event) => {
-      if (isOpen() && !event.target.closest('.header')) {
+      if (isOpen() && event.target instanceof Element && !event.target.closest('.header')) {
         setNav(false);
       }
     });
 
-    navList.closest('.header').addEventListener('focusout', (event) => {
-      if (isOpen() && event.relatedTarget && !event.relatedTarget.closest('.header')) {
+    /** @type {HTMLElement} */
+    const header = navList.closest('.header');
+    header.addEventListener('focusout', (event) => {
+      if (isOpen() && event.relatedTarget instanceof Element && !event.relatedTarget.closest('.header')) {
         setNav(false);
       }
     });
 
+    // Going back can restore the page exactly as it was left, open menu included.
+    window.addEventListener('pageshow', (event) => { if (event.persisted) setNav(false); });
     window.matchMedia('(min-width: 75.0625em)').addEventListener('change', () => setNav(false));
   }
 
@@ -164,12 +177,13 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       mobileBar.classList.toggle('is-suppressed', inTheWay.size > 0);
     });
-    new Set([start, ...document.querySelectorAll('main .button[data-track-event="book_consult_click"], .fit, .invite, .footer')])
+    new Set([start, ...document.querySelectorAll('main .button[data-track-event="book_consult_click"], .fit, .help-lines, .invite, .footer')])
       .forEach((element) => ctaObserver.observe(element));
   }
 
   // Home: "I'm in Indiana, looking for help with..." Choices can describe someone's
   // health, so they are never tracked, stored or sent.
+  /** @type {HTMLFormElement | null} */
   const fitForm = document.querySelector('[data-fit]');
   const fitAnswer = document.querySelector('[data-fit-answer]');
   const fitStatus = document.querySelector('[data-fit-status]');
@@ -244,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
       fitForm.querySelectorAll('select').forEach((select) => {
         select.previousElementSibling.textContent = select.selectedOptions[0].textContent;
       });
-      const { place, need, pay } = fitForm.elements;
+      const [place, need, pay] = ['place', 'need', 'pay'].map((name) => /** @type {HTMLSelectElement} */ (fitForm.elements.namedItem(name)));
       const plan = pay.selectedOptions[0].dataset.plan;
       const answer = answerFor(place.value, need.value, pay.value, plan);
       const rows = answer.rows.map(([term, text, only]) => `<div${only ? ` class="${only}"` : ''}><dt>${term}</dt><dd>${text}</dd></div>`).join('');
@@ -270,6 +284,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Resources: six breaths, four seconds in and six out.
+  /** @type {HTMLElement | null} */
   const breath = document.querySelector('[data-breath]');
   if (breath) {
     const cue = breath.querySelector('[data-breath-cue]');
@@ -337,6 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
     contactForms.forEach((form) => {
       form.setAttribute('action', endpoint);
 
+      /** @type {HTMLElement | null} */
       const fallbackPanel = form.querySelector('[data-mailto-fallback]');
       const statusEl = fallbackPanel ? fallbackPanel.querySelector('[data-copy-status]') : null;
 
@@ -368,7 +384,9 @@ document.addEventListener('DOMContentLoaded', () => {
       };
 
       // Voicemail only matters once there is a number to call.
+      /** @type {HTMLInputElement | null} */
       const phoneInput = form.querySelector('[name="Phone"]');
+      /** @type {HTMLElement | null} */
       const voicemail = form.querySelector('[data-voicemail]');
       if (phoneInput && voicemail) {
         const syncVoicemail = () => { voicemail.hidden = !phoneInput.value.trim(); };
@@ -377,12 +395,18 @@ document.addEventListener('DOMContentLoaded', () => {
         syncVoicemail();
       }
 
-      // Coaching depends on the visitor's state. Therapy is only in Indiana, so it doesn't ask.
+      // Coaching depends on the visitor's state. Therapy is only in Indiana, so it says that instead.
+      /** @type {HTMLElement | null} */
       const stateGroup = form.querySelector('[data-state]');
-      if (stateGroup) {
+      /** @type {HTMLElement | null} */
+      const therapyNote = form.querySelector('[data-therapy-note]');
+      if (stateGroup && therapyNote) {
         const syncState = () => {
+          /** @type {HTMLInputElement | null} */
           const topic = form.querySelector('[name="Topic"]:checked');
-          stateGroup.hidden = !topic || topic.value === 'Therapy';
+          const isTherapy = Boolean(topic) && topic.value === 'Therapy';
+          stateGroup.hidden = !topic || isTherapy;
+          therapyNote.hidden = !isTherapy;
         };
         form.addEventListener('change', syncState);
         window.addEventListener('pageshow', syncState);
@@ -391,6 +415,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // Written errors beside each field replace the browser's own bubbles.
       form.noValidate = true;
+      /** @param {HTMLInputElement} input */
       const problemWith = (input) => {
         const value = input.value.trim();
         if (input.name === 'Name' && !value) return 'Please enter your name.';
@@ -399,7 +424,9 @@ document.addEventListener('DOMContentLoaded', () => {
         if (input.name === 'Phone' && value && value.replace(/\D/g, '').length < 7) return 'Please check the phone number, or leave it blank.';
         return '';
       };
-      const checkedInputs = [...form.querySelectorAll('.form__error')].map((error) => {
+      /** @type {NodeListOf<HTMLElement>} */
+      const errors = form.querySelectorAll('.form__error');
+      const checkedInputs = [...errors].map((error) => {
         const input = error.parentElement.querySelector('input');
         const describedBy = input.getAttribute('aria-describedby') || '';
         const show = () => {

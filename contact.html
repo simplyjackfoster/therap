@@ -157,11 +157,14 @@
                             <label class="check" data-voicemail><input type="checkbox" name="Voicemail" value="Yes"> It's okay to leave a voicemail</label>
                         </div>
                         <fieldset class="form__group">
-                            <legend>I'd like to ask about</legend>
+                            <legend>I'd like to ask about (optional)</legend>
                             <div class="chips">
                                 <label class="chip"><input type="radio" name="Topic" value="Therapy">Therapy</label>
                                 <label class="chip"><input type="radio" name="Topic" value="Coaching">Coaching</label>
                                 <label class="chip"><input type="radio" name="Topic" value="Not sure">Not sure</label>
+                            </div>
+                            <div aria-live="polite">
+                                <p class="form__helper" data-therapy-note hidden>Therapy is for adults who are in Indiana during sessions.</p>
                             </div>
                         </fieldset>
                         <div class="form__group" data-state>
