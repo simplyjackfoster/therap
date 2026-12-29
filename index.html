@@ -81,7 +81,8 @@
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <link rel="stylesheet" href="css/site.css">
     <link rel="preload" as="image" href="img/teresa-lake.webp" type="image/webp" media="(min-width: 880px)" fetchpriority="high">
-    <link rel="preload" as="image" href="img/teresa-lake-close.webp" type="image/webp" media="(max-width: 879px)" fetchpriority="high">
+    <link rel="preload" as="image" href="img/teresa-lake-close.webp" type="image/webp" media="(min-width: 720.1px) and (max-width: 879px)" fetchpriority="high">
+    <link rel="preload" as="image" href="img/teresa-lake-phone.webp" type="image/webp" media="(max-width: 720px)" fetchpriority="high">
     <script>
         // Kept in the page so the menu works before main.js arrives on a slow connection.
         document.documentElement.classList.add('js');
@@ -109,6 +110,7 @@
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
                     <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <path class="nav-toggle__close" d="M6 6l12 12M6 18L18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
                 </svg>
                 Menu
             </button>
@@ -132,6 +134,7 @@
             <div class="wrap dawn__inner">
                 <h1>Therapy and coaching that honor <em>your whole story.</em></h1>
                 <picture class="dawn__portrait">
+                    <source media="(max-width: 720px)" srcset="img/teresa-lake-phone.webp" type="image/webp">
                     <source media="(max-width: 879px)" srcset="img/teresa-lake-close.webp" type="image/webp">
                     <source srcset="img/teresa-lake.webp" type="image/webp">
                     <img src="img/teresa-lake.jpg" alt="Teresa Foster smiling beside a mountain lake, in a blue rain jacket and scarf" width="960" height="1075" fetchpriority="high">

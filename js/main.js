@@ -140,15 +140,8 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // The header blends into the page at the top and turns solid once content passes under it.
-  // On phones the booking bar steps aside while reading down and returns on the way up.
-  let lastY = window.scrollY;
   const onScroll = () => {
-    const y = window.scrollY;
-    body.classList.toggle('is-scrolled', y > 8);
-    if (Math.abs(y - lastY) > 6) {
-      body.classList.toggle('is-reading', y > lastY && y > 200);
-      lastY = y;
-    }
+    body.classList.toggle('is-scrolled', window.scrollY > 8);
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -326,7 +319,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (phone) {
         lines.push(`Phone: ${phone}`, `Okay to leave a voicemail: ${field('Voicemail') || 'No'}`);
       }
-      if (field('Times')) lines.push(`Good times: ${field('Times')}`);
+      if (field('Topic')) lines.push(`Asking about: ${field('Topic')}`);
+      const times = formData.getAll('Times');
+      if (times.length) lines.push(`Good times: ${times.join(', ')}`);
       if (field('Message')) lines.push('', field('Message'));
       return lines.join('\n');
     };
