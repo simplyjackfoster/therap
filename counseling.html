@@ -79,11 +79,24 @@
     <link rel="icon" href="img/favicon-64.png" type="image/png" sizes="64x64">
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <link rel="stylesheet" href="css/site.css">
-    <script>document.documentElement.classList.add('js')</script>
+    <script>
+        // Kept in the page so the menu works before main.js arrives on a slow connection.
+        document.documentElement.classList.add('js');
+        document.addEventListener('click', function (event) {
+            // The dimmed area behind the open menu closes it, and takes the tap with it.
+            if (!event.target.closest || !event.target.closest('.nav-toggle, .nav-backdrop')) return;
+            event.stopPropagation();
+            var toggle = document.querySelector('.nav-toggle');
+            var open = toggle.getAttribute('aria-expanded') !== 'true';
+            toggle.setAttribute('aria-expanded', String(open));
+            document.getElementById('site-navigation').classList.toggle('is-open', open);
+            document.body.classList.toggle('nav-open', open);
+        }, true);
+    </script>
     <script defer src="js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 
-<body class="has-scene" data-portal-url="https://care.headway.co/providers/teresa-foster?utm_source=pem&utm_medium=direct_link&utm_campaign=101573" data-cta-variants='{"a":"Book a 20-min consultation","b":"Schedule your 20-min consultation"}'>
+<body class="has-scene field-sky" data-portal-url="https://care.headway.co/providers/teresa-foster?utm_source=pem&utm_medium=direct_link&utm_campaign=101573" data-cta-variants='{"a":"Book a 20-min consultation","b":"Schedule your 20-min consultation"}'>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="header">
         <div class="wrap header__inner">
@@ -94,18 +107,21 @@
             <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
                     <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <path class="nav-toggle__close" d="M6 6l12 12M6 18L18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
                 </svg>
-                Menu
+                <span class="nav-toggle__word"><span>Menu</span><span>Close</span></span>
             </button>
+            <div class="nav-backdrop"></div>
             <nav class="nav" id="site-navigation" aria-label="Primary">
                 <ul class="nav__list">
                     <li><a class="nav__link" href="counseling.html" aria-current="page">Counseling</a></li>
                     <li><a class="nav__link" href="coaching.html">Coaching</a></li>
                     <li><a class="nav__link" href="about.html">About</a></li>
-                    <li><a class="nav__link" href="fees-insurance.html">Fees</a></li>
+                    <li><a class="nav__link" href="fees-insurance.html">Fees<span class="narrow-only"> and insurance</span></a></li>
                     <li><a class="nav__link" href="resources.html">Resources</a></li>
-                    <li><a class="nav__link" href="crisis.html">Crisis help</a></li>
+                    <li class="wide-only"><a class="nav__link" href="crisis.html">Crisis help</a></li>
                     <li><a class="nav__link" href="intake.html">Client portal</a></li>
+                    <li class="nav__crisis narrow-only"><span>In a crisis, call or text <a href="tel:988">988</a></span> <a href="crisis.html">Crisis help</a></li>
                     <li><a class="nav__link nav__link--book" href="contact.html">Book a consultation</a></li>
                 </ul>
             </nav>
@@ -133,12 +149,12 @@
         <section class="section">
             <div class="wrap">
                 <h2 class="label">What people bring to counseling</h2>
-                <p class="statement">Trauma. Anxiety and perfectionism. Grief and loss. Questions of identity. Burnout and boundaries. Couples navigating transitions.</p>
+                <p class="statement statement--lines"><span>Trauma.</span> <span>Anxiety and perfectionism.</span> <span>Grief and loss.</span> <span>Questions of identity.</span> <span>Burnout and boundaries.</span> <span>Couples navigating transitions.</span></p>
                 <p class="after-statement">Sessions are 55 minutes. We review your treatment plan together regularly, and nothing goes ahead without your informed consent.</p>
             </div>
         </section>
 
-        <section class="section section--tint">
+        <section class="section section--tint section--field">
             <div class="wrap split split--wide">
                 <div class="stack">
                     <h2>What EMDR is like</h2>
@@ -188,16 +204,22 @@
                     <h2>If you need help now</h2>
                     <p>Counseling sessions are not for emergencies. If you need help right away, call one of these.</p>
                 </div>
-                <ul class="help-lines">
-                    <li><span>Immediate danger, or go to the nearest emergency room</span> <a class="help-lines__call" href="tel:911" aria-label="Call 911">911</a></li>
-                    <li><span>988 Suicide &amp; Crisis Lifeline (call or text, 24/7)</span> <a class="help-lines__call" href="tel:988" aria-label="Call 988 Suicide &amp; Crisis Lifeline">988</a></li>
-                    <li>
-                        <span>Centerstone Indiana crisis line, 24/7</span>
-                        <a class="help-lines__call" href="tel:+18008325442" aria-label="Call the Centerstone Indiana crisis line, (800) 832-5442">(800) 832-5442</a>
+                <ul class="help-lines help-lines--compact">
+                    <li class="is-first">
+                        <span><b>Immediate danger</b>, or go to the nearest emergency room</span>
+                        <span class="help-lines__do"><a class="help-lines__call" href="tel:911" aria-label="Call 911"><span>Call</span> 911</a></span>
+                    </li>
+                    <li class="is-first">
+                        <span><b>988 Suicide &amp; Crisis Lifeline</b> (call or text, 24/7)</span>
+                        <span class="help-lines__do"><a class="help-lines__call" href="tel:988" aria-label="Call 988, Suicide &amp; Crisis Lifeline"><span>Call</span> 988</a> <a class="help-lines__text" href="sms:988" aria-label="Text 988, Suicide &amp; Crisis Lifeline">Text 988</a></span>
                     </li>
                     <li>
-                        <span>Stride Crisis Center, a walk-in center open 24/7 for adults. <a href="https://www.google.com/maps/search/?api=1&amp;query=312+N+Morton+St+Bloomington+IN+47404" rel="noopener" target="_blank">312 N Morton St, Bloomington</a></span>
-                        <a class="help-lines__call" href="tel:+18774636512" aria-label="Call Stride Crisis Center, (877) 463-6512">(877) 463-6512</a>
+                        <span><b>Centerstone Indiana crisis line</b>, 24/7</span>
+                        <span class="help-lines__do"><a class="help-lines__call" href="tel:+18008325442" aria-label="Call (800) 832-5442, Centerstone Indiana crisis line"><span>Call</span> (800) 832-5442</a></span>
+                    </li>
+                    <li>
+                        <span><b>Stride Crisis Center</b>, a walk-in center open 24/7 for adults. <a class="help-lines__link" href="https://www.google.com/maps/search/?api=1&amp;query=312+N+Morton+St+Bloomington+IN+47404" rel="noopener" target="_blank">312 N Morton St, Bloomington</a></span>
+                        <span class="help-lines__do"><a class="help-lines__call" href="tel:+18774636512" aria-label="Call (877) 463-6512, Stride Crisis Center"><span>Call</span> (877) 463-6512</a></span>
                     </li>
                 </ul>
             </div>
@@ -222,19 +244,19 @@
         </div>
         <div class="wrap">
             <div class="footer__grid">
-                <div>
+                <div class="footer__office">
                     <p class="footer__title">Office</p>
                     <address>
                         3802 E 3rd St, Suite 111<br>
-                        Bloomington, IN 47401<br>
-                        <a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@gmail.com</a>
+                        Bloomington, IN 47401
                     </address>
-                    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=3802+E+3rd+St+Suite+111+Bloomington+IN+47401" rel="noopener" target="_blank">Map and directions</a></p>
+                    <p class="footer__contact"><a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@<wbr>gmail.com</a></p>
+                    <p class="footer__contact"><a href="https://www.google.com/maps/search/?api=1&amp;query=3802+E+3rd+St+Suite+111+Bloomington+IN+47401" rel="noopener" target="_blank">Map and directions</a></p>
                 </div>
                 <div>
                     <p class="footer__title">Hours</p>
                     <p>Monday to Thursday<br>9:00 a.m. to 5:00 p.m.</p>
-                    <p>In-person in Bloomington and telehealth for adults located in Indiana.</p>
+                    <p class="wide-only">In-person in Bloomington and telehealth for adults located in Indiana.</p>
                 </div>
                 <div>
                     <p class="footer__title">For clients</p>
@@ -261,7 +283,9 @@
         </div>
     </footer>
 
-    <div class="mobile-cta" role="region" aria-label="Booking"><a class="button" href="contact.html" data-track-event="book_consult_click">Book a 20-min consultation</a></div>
+    <div class="mobile-cta is-suppressed" role="region" aria-label="Booking">
+        <div class="mobile-cta__row"><span>Free 20-minute call</span><a class="button" href="contact.html" data-track-event="book_consult_click" aria-label="Book a free 20-minute call">Book</a></div>
+    </div>
 
 </body>
 
