@@ -6,7 +6,7 @@ A responsive, accessibility-first marketing site for Teresa R. Foster’s counse
 
 - **Global content** lives in static HTML files at the project root (e.g., `index.html`, `counseling.html`). Each page reuses the same header/footer structure for consistency.
 - Update copy within the existing semantic structure (headings, paragraphs, lists) to preserve accessibility and SEO.
-- All styles are in `css/site.css`, with colours, type and spacing at the top. Page sections use its shared pieces (`split`, `steps`, `facts`, `offers`, `doc`, `invite`).
+- All styles are in `css/site.css`, with colours, type and spacing at the top. The site follows the visitor's light or dark setting: the dark colours are a second list just below the first, so give new styles a named colour instead of a fixed one. Page sections use its shared pieces (`split`, `steps`, `facts`, `offers`, `doc`, `invite`).
 - The header and footer are repeated in every HTML file. Change them in all 16 together, `404.html` included.
 - `404.html` is what visitors see for a missing address. It can appear at any depth, so its links and files start with `/`. Keep it out of `sitemap.xml`.
 - When adding imagery, place optimized assets in `img/` and include descriptive `alt` text. Prefer WebP/AVIF; include JPEG fallbacks if necessary.
