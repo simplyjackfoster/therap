@@ -82,7 +82,19 @@
     <link rel="stylesheet" href="css/site.css">
     <link rel="preload" as="image" href="img/teresa-lake.webp" type="image/webp" media="(min-width: 880px)" fetchpriority="high">
     <link rel="preload" as="image" href="img/teresa-lake-close.webp" type="image/webp" media="(max-width: 879px)" fetchpriority="high">
-    <script>document.documentElement.classList.add('js')</script>
+    <script>
+        // Kept in the page so the menu works before main.js arrives on a slow connection.
+        document.documentElement.classList.add('js');
+        document.addEventListener('click', function (event) {
+            var toggle = event.target.closest && event.target.closest('.nav-toggle');
+            if (!toggle) return;
+            event.stopPropagation();
+            var open = toggle.getAttribute('aria-expanded') !== 'true';
+            toggle.setAttribute('aria-expanded', String(open));
+            document.getElementById('site-navigation').classList.toggle('is-open', open);
+            document.body.classList.toggle('nav-open', open);
+        }, true);
+    </script>
     <script defer src="js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 

@@ -113,6 +113,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const isOpen = () => navToggle.getAttribute('aria-expanded') === 'true';
 
+    // Each page opens and closes the menu itself, in its <head>. This covers older
+    // cached copies of a page that don't.
     navToggle.addEventListener('click', () => setNav(!isOpen()));
 
     document.addEventListener('keydown', (event) => {

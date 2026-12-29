@@ -78,7 +78,19 @@
     <link rel="icon" href="img/favicon-64.png" type="image/png" sizes="64x64">
     <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
     <link rel="stylesheet" href="css/site.css">
-    <script>document.documentElement.classList.add('js')</script>
+    <script>
+        // Kept in the page so the menu works before main.js arrives on a slow connection.
+        document.documentElement.classList.add('js');
+        document.addEventListener('click', function (event) {
+            var toggle = event.target.closest && event.target.closest('.nav-toggle');
+            if (!toggle) return;
+            event.stopPropagation();
+            var open = toggle.getAttribute('aria-expanded') !== 'true';
+            toggle.setAttribute('aria-expanded', String(open));
+            document.getElementById('site-navigation').classList.toggle('is-open', open);
+            document.body.classList.toggle('nav-open', open);
+        }, true);
+    </script>
     <script defer src="js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 
