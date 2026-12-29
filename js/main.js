@@ -134,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    window.matchMedia('(min-width: 68.8125em)').addEventListener('change', () => setNav(false));
+    window.matchMedia('(min-width: 75.0625em)').addEventListener('change', () => setNav(false));
   }
 
   // The header blends into the page at the top and turns solid once content passes under it.

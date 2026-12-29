@@ -188,7 +188,7 @@ a, .button { overflow-wrap: anywhere; }
 .brand__name { display: block; font: 400 1.75rem/1.1 var(--serif); }
 .brand__tagline { display: block; font-size: 0.8125rem; line-height: 1.4; color: var(--ink-soft); }
 
-.nav__list { display: flex; align-items: center; gap: clamp(1rem, 1.9vw, 1.6rem); padding: 0; list-style: none; }
+.nav__list { display: flex; align-items: center; gap: clamp(1rem, 1.55vw, 1.6rem); padding: 0; list-style: none; }
 .nav__link { display: block; padding-block: 0.7rem; font-size: 1rem; font-weight: 500; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .nav__link:hover, .nav__link[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--grass); text-decoration-thickness: 2px; text-underline-offset: 0.5em; }
 .nav__link--book { padding: 0.6rem 1.15rem; border-radius: 999px; background: var(--pine); color: #fff; font-weight: 600; }
@@ -201,7 +201,7 @@ a, .button { overflow-wrap: anywhere; }
 }
 .nav-toggle svg { width: 20px; height: 20px; }
 
-@media (max-width: 68.75em) {
+@media (max-width: 75em) {
   .js .nav-toggle { display: inline-flex; }
   .js .nav { display: none; position: absolute; inset: 100% 0 auto; max-height: calc(100dvh - var(--header-height)); overflow-y: auto; background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: 0 24px 40px rgb(29 40 38 / 0.12); }
   .js .nav.is-open { display: block; }
@@ -224,7 +224,7 @@ a, .button { overflow-wrap: anywhere; }
   .brand__name { font-size: 1rem; }
 }
 /* Until the script is known to run, the menu is simply part of the page. */
-@media (max-width: 68.75em) {
+@media (max-width: 75em) {
   html:not(.js) .header { position: static; }
   html:not(.js) .header__inner { flex-wrap: wrap; }
 }
