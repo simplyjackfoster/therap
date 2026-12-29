@@ -82,9 +82,10 @@
         // Kept in the page so the menu works before main.js arrives on a slow connection.
         document.documentElement.classList.add('js');
         document.addEventListener('click', function (event) {
-            var toggle = event.target.closest && event.target.closest('.nav-toggle');
-            if (!toggle) return;
+            // The dimmed area behind the open menu closes it, and takes the tap with it.
+            if (!event.target.closest || !event.target.closest('.nav-toggle, .nav-backdrop')) return;
             event.stopPropagation();
+            var toggle = document.querySelector('.nav-toggle');
             var open = toggle.getAttribute('aria-expanded') !== 'true';
             toggle.setAttribute('aria-expanded', String(open));
             document.getElementById('site-navigation').classList.toggle('is-open', open);
@@ -107,17 +108,19 @@
                     <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
                     <path class="nav-toggle__close" d="M6 6l12 12M6 18L18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
                 </svg>
-                Menu
+                <span class="nav-toggle__word"><span>Menu</span><span>Close</span></span>
             </button>
+            <div class="nav-backdrop"></div>
             <nav class="nav" id="site-navigation" aria-label="Primary">
                 <ul class="nav__list">
                     <li><a class="nav__link" href="counseling.html">Counseling</a></li>
                     <li><a class="nav__link" href="coaching.html">Coaching</a></li>
                     <li><a class="nav__link" href="about.html">About</a></li>
-                    <li><a class="nav__link" href="fees-insurance.html">Fees</a></li>
+                    <li><a class="nav__link" href="fees-insurance.html">Fees<span class="narrow-only"> and insurance</span></a></li>
                     <li><a class="nav__link" href="resources.html">Resources</a></li>
-                    <li><a class="nav__link" href="crisis.html" aria-current="page">Crisis help</a></li>
+                    <li class="wide-only"><a class="nav__link" href="crisis.html" aria-current="page">Crisis help</a></li>
                     <li><a class="nav__link" href="intake.html">Client portal</a></li>
+                    <li class="nav__crisis narrow-only"><span>In a crisis, call or text <a href="tel:988">988</a></span> <a href="crisis.html" aria-current="page">Crisis help</a></li>
                     <li><a class="nav__link nav__link--book" href="contact.html">Book a consultation</a></li>
                 </ul>
             </nav>
@@ -136,31 +139,31 @@
 
         <section class="section section--tint">
             <div class="wrap split">
-                <h2>If you are in crisis</h2>
+                <h2 class="narrow-sr-only">If you are in crisis</h2>
                 <ul class="help-lines">
-                    <li>
-                        <span>If you are in immediate danger, please call 911 or go to the nearest emergency room.</span>
-                        <a class="help-lines__call" href="tel:911" aria-label="Call 911">911</a>
+                    <li class="is-first">
+                        <span><b>If you are in immediate danger,</b> please call 911 or go to the nearest emergency room.</span>
+                        <span class="help-lines__do"><a class="help-lines__call" href="tel:911" aria-label="Call 911"><span>Call</span> 911</a></span>
+                    </li>
+                    <li class="is-first">
+                        <span><b>988 Suicide &amp; Crisis Lifeline</b> (call, text, or chat 24/7)</span>
+                        <span class="help-lines__do"><a class="help-lines__call" href="tel:988" aria-label="Call 988, Suicide &amp; Crisis Lifeline"><span>Call</span> 988</a> <a class="help-lines__text" href="sms:988" aria-label="Text 988, Suicide &amp; Crisis Lifeline">Text 988</a></span>
                     </li>
                     <li>
-                        <span>988 Suicide &amp; Crisis Lifeline (call, <a href="sms:988">text</a>, or chat 24/7)</span>
-                        <a class="help-lines__call" href="tel:988" aria-label="Call 988 Suicide &amp; Crisis Lifeline">988</a>
+                        <span><b>Centerstone Indiana crisis line</b>, 24/7</span>
+                        <span class="help-lines__do"><a class="help-lines__call" href="tel:+18008325442" aria-label="Call (800) 832-5442, Centerstone Indiana crisis line"><span>Call</span> (800) 832-5442</a></span>
                     </li>
                     <li>
-                        <span>Centerstone Indiana crisis line, 24/7</span>
-                        <a class="help-lines__call" href="tel:+18008325442" aria-label="Call the Centerstone Indiana crisis line, (800) 832-5442">(800) 832-5442</a>
+                        <span><b>Stride Crisis Center</b>, a walk-in center open 24/7 for adults. <a class="help-lines__link" href="https://www.google.com/maps/search/?api=1&amp;query=312+N+Morton+St+Bloomington+IN+47404" rel="noopener" target="_blank">312 N Morton St, Bloomington</a></span>
+                        <span class="help-lines__do"><a class="help-lines__call" href="tel:+18774636512" aria-label="Call (877) 463-6512, Stride Crisis Center"><span>Call</span> (877) 463-6512</a></span>
                     </li>
                     <li>
-                        <span>Stride Crisis Center, a walk-in center open 24/7 for adults. <a href="https://www.google.com/maps/search/?api=1&amp;query=312+N+Morton+St+Bloomington+IN+47404" rel="noopener" target="_blank">312 N Morton St, Bloomington</a></span>
-                        <a class="help-lines__call" href="tel:+18774636512" aria-label="Call Stride Crisis Center, (877) 463-6512">(877) 463-6512</a>
+                        <span><b><a class="help-lines__link" href="https://www.translifeline.org/" rel="noopener" target="_blank">Trans Lifeline</a></b>, Monday to Friday, 1 to 9 p.m. Eastern</span>
+                        <span class="help-lines__do"><a class="help-lines__call" href="tel:+18775658860" aria-label="Call (877) 565-8860, Trans Lifeline"><span>Call</span> (877) 565-8860</a></span>
                     </li>
                     <li>
-                        <span><a class="text-link" href="https://www.translifeline.org/" rel="noopener" target="_blank">Trans Lifeline</a>, Monday to Friday, 1 to 9 p.m. Eastern</span>
-                        <a class="help-lines__call" href="tel:+18775658860" aria-label="Call Trans Lifeline, (877) 565-8860">(877) 565-8860</a>
-                    </li>
-                    <li>
-                        <span><a class="text-link" href="https://www.thetrevorproject.org/get-help/" rel="noopener" target="_blank">Trevor Project</a>, 24/7 for LGBTQ+ young people, or <a href="sms:678678&amp;body=START">text START to 678-678</a></span>
-                        <a class="help-lines__call" href="tel:+18664887386" aria-label="Call Trevor Project, (866) 488-7386">(866) 488-7386</a>
+                        <span><b><a class="help-lines__link" href="https://www.thetrevorproject.org/get-help/" rel="noopener" target="_blank">Trevor Project</a></b>, 24/7 for LGBTQ+ young people</span>
+                        <span class="help-lines__do"><a class="help-lines__call" href="tel:+18664887386" aria-label="Call (866) 488-7386, Trevor Project"><span>Call</span> (866) 488-7386</a> <a class="help-lines__text" href="sms:678678&amp;body=START" aria-label="Text START to 678-678, Trevor Project">Text START to 678-678</a></span>
                     </li>
                 </ul>
             </div>
@@ -185,19 +188,19 @@
         </div>
         <div class="wrap">
             <div class="footer__grid">
-                <div>
+                <div class="footer__office">
                     <p class="footer__title">Office</p>
                     <address>
                         3802 E 3rd St, Suite 111<br>
-                        Bloomington, IN 47401<br>
-                        <a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@gmail.com</a>
+                        Bloomington, IN 47401
                     </address>
-                    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=3802+E+3rd+St+Suite+111+Bloomington+IN+47401" rel="noopener" target="_blank">Map and directions</a></p>
+                    <p class="footer__contact"><a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@<wbr>gmail.com</a></p>
+                    <p class="footer__contact"><a href="https://www.google.com/maps/search/?api=1&amp;query=3802+E+3rd+St+Suite+111+Bloomington+IN+47401" rel="noopener" target="_blank">Map and directions</a></p>
                 </div>
                 <div>
                     <p class="footer__title">Hours</p>
                     <p>Monday to Thursday<br>9:00 a.m. to 5:00 p.m.</p>
-                    <p>In-person in Bloomington and telehealth for adults located in Indiana.</p>
+                    <p class="wide-only">In-person in Bloomington and telehealth for adults located in Indiana.</p>
                 </div>
                 <div>
                     <p class="footer__title">For clients</p>

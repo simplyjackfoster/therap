@@ -82,9 +82,10 @@
         // Kept in the page so the menu works before main.js arrives on a slow connection.
         document.documentElement.classList.add('js');
         document.addEventListener('click', function (event) {
-            var toggle = event.target.closest && event.target.closest('.nav-toggle');
-            if (!toggle) return;
+            // The dimmed area behind the open menu closes it, and takes the tap with it.
+            if (!event.target.closest || !event.target.closest('.nav-toggle, .nav-backdrop')) return;
             event.stopPropagation();
+            var toggle = document.querySelector('.nav-toggle');
             var open = toggle.getAttribute('aria-expanded') !== 'true';
             toggle.setAttribute('aria-expanded', String(open));
             document.getElementById('site-navigation').classList.toggle('is-open', open);
@@ -107,17 +108,19 @@
                     <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
                     <path class="nav-toggle__close" d="M6 6l12 12M6 18L18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
                 </svg>
-                Menu
+                <span class="nav-toggle__word"><span>Menu</span><span>Close</span></span>
             </button>
+            <div class="nav-backdrop"></div>
             <nav class="nav" id="site-navigation" aria-label="Primary">
                 <ul class="nav__list">
                     <li><a class="nav__link" href="counseling.html">Counseling</a></li>
                     <li><a class="nav__link" href="coaching.html">Coaching</a></li>
                     <li><a class="nav__link" href="about.html">About</a></li>
-                    <li><a class="nav__link" href="fees-insurance.html">Fees</a></li>
+                    <li><a class="nav__link" href="fees-insurance.html">Fees<span class="narrow-only"> and insurance</span></a></li>
                     <li><a class="nav__link" href="resources.html">Resources</a></li>
-                    <li><a class="nav__link" href="crisis.html">Crisis help</a></li>
+                    <li class="wide-only"><a class="nav__link" href="crisis.html">Crisis help</a></li>
                     <li><a class="nav__link" href="intake.html">Client portal</a></li>
+                    <li class="nav__crisis narrow-only"><span>In a crisis, call or text <a href="tel:988">988</a></span> <a href="crisis.html">Crisis help</a></li>
                     <li><a class="nav__link nav__link--book" href="contact.html">Book a consultation</a></li>
                 </ul>
             </nav>
@@ -163,7 +166,7 @@
                     <div class="split">
                         <h2>Your rights and questions</h2>
                         <div class="stack">
-                        <p>You may request access to your records, ask questions about privacy practices, or file a complaint without retaliation. Contact <a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@gmail.com</a>. Complaints can also be submitted to the U.S. Department of Health and Human Services Office for Civil Rights.</p>
+                        <p>You may request access to your records, ask questions about privacy practices, or file a complaint without retaliation. Contact <a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@<wbr>gmail.com</a>. Complaints can also be submitted to the U.S. Department of Health and Human Services Office for Civil Rights.</p>
                         </div>
                     </div>
                 </div>
@@ -179,19 +182,19 @@
         </div>
         <div class="wrap">
             <div class="footer__grid">
-                <div>
+                <div class="footer__office">
                     <p class="footer__title">Office</p>
                     <address>
                         3802 E 3rd St, Suite 111<br>
-                        Bloomington, IN 47401<br>
-                        <a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@gmail.com</a>
+                        Bloomington, IN 47401
                     </address>
-                    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=3802+E+3rd+St+Suite+111+Bloomington+IN+47401" rel="noopener" target="_blank">Map and directions</a></p>
+                    <p class="footer__contact"><a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@<wbr>gmail.com</a></p>
+                    <p class="footer__contact"><a href="https://www.google.com/maps/search/?api=1&amp;query=3802+E+3rd+St+Suite+111+Bloomington+IN+47401" rel="noopener" target="_blank">Map and directions</a></p>
                 </div>
                 <div>
                     <p class="footer__title">Hours</p>
                     <p>Monday to Thursday<br>9:00 a.m. to 5:00 p.m.</p>
-                    <p>In-person in Bloomington and telehealth for adults located in Indiana.</p>
+                    <p class="wide-only">In-person in Bloomington and telehealth for adults located in Indiana.</p>
                 </div>
                 <div>
                     <p class="footer__title">For clients</p>

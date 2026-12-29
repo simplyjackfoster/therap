@@ -82,9 +82,10 @@
         // Kept in the page so the menu works before main.js arrives on a slow connection.
         document.documentElement.classList.add('js');
         document.addEventListener('click', function (event) {
-            var toggle = event.target.closest && event.target.closest('.nav-toggle');
-            if (!toggle) return;
+            // The dimmed area behind the open menu closes it, and takes the tap with it.
+            if (!event.target.closest || !event.target.closest('.nav-toggle, .nav-backdrop')) return;
             event.stopPropagation();
+            var toggle = document.querySelector('.nav-toggle');
             var open = toggle.getAttribute('aria-expanded') !== 'true';
             toggle.setAttribute('aria-expanded', String(open));
             document.getElementById('site-navigation').classList.toggle('is-open', open);
@@ -94,7 +95,7 @@
     <script defer src="js/main.js" onerror="document.documentElement.classList.remove('js')"></script>
 </head>
 
-<body data-portal-url="https://care.headway.co/providers/teresa-foster?utm_source=pem&utm_medium=direct_link&utm_campaign=101573" data-cta-variants='{"a":"Book a 20-min consultation","b":"Schedule your 20-min consultation"}'>
+<body class="field-sky" data-portal-url="https://care.headway.co/providers/teresa-foster?utm_source=pem&utm_medium=direct_link&utm_campaign=101573" data-cta-variants='{"a":"Book a 20-min consultation","b":"Schedule your 20-min consultation"}'>
     <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="header">
         <div class="wrap header__inner">
@@ -107,17 +108,19 @@
                     <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
                     <path class="nav-toggle__close" d="M6 6l12 12M6 18L18 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
                 </svg>
-                Menu
+                <span class="nav-toggle__word"><span>Menu</span><span>Close</span></span>
             </button>
+            <div class="nav-backdrop"></div>
             <nav class="nav" id="site-navigation" aria-label="Primary">
                 <ul class="nav__list">
                     <li><a class="nav__link" href="counseling.html">Counseling</a></li>
                     <li><a class="nav__link" href="coaching.html">Coaching</a></li>
                     <li><a class="nav__link" href="about.html">About</a></li>
-                    <li><a class="nav__link" href="fees-insurance.html">Fees</a></li>
+                    <li><a class="nav__link" href="fees-insurance.html">Fees<span class="narrow-only"> and insurance</span></a></li>
                     <li><a class="nav__link" href="resources.html">Resources</a></li>
-                    <li><a class="nav__link" href="crisis.html">Crisis help</a></li>
+                    <li class="wide-only"><a class="nav__link" href="crisis.html">Crisis help</a></li>
                     <li><a class="nav__link" href="intake.html">Client portal</a></li>
+                    <li class="nav__crisis narrow-only"><span>In a crisis, call or text <a href="tel:988">988</a></span> <a href="crisis.html">Crisis help</a></li>
                     <li><a class="nav__link nav__link--book" href="contact.html">Book a consultation</a></li>
                 </ul>
             </nav>
@@ -141,7 +144,7 @@
         <section class="section">
             <div class="wrap split">
                 <h2>Prepare for your session</h2>
-                <dl class="facts">
+                <dl class="facts facts--items">
                     <div><dt>Find a private space</dt><dd>Choose a quiet, comfortable spot where you will not be interrupted. Headphones improve privacy and audio quality.</dd></div>
                     <div><dt>Test your tech</dt><dd>Use a secure internet connection, updated browser, and device with a camera. Log in a few minutes early to test audio and video.</dd></div>
                     <div><dt>Grounding items</dt><dd>Have water, a journal, or grounding objects nearby. You may also want a blanket or weighted pillow for comfort.</dd></div>
@@ -149,7 +152,7 @@
             </div>
         </section>
 
-        <section class="section section--tint">
+        <section class="section section--tint section--field">
             <div class="wrap pair">
                 <div class="stack">
                     <h2>During the session</h2>
@@ -196,19 +199,19 @@
         </div>
         <div class="wrap">
             <div class="footer__grid">
-                <div>
+                <div class="footer__office">
                     <p class="footer__title">Office</p>
                     <address>
                         3802 E 3rd St, Suite 111<br>
-                        Bloomington, IN 47401<br>
-                        <a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@gmail.com</a>
+                        Bloomington, IN 47401
                     </address>
-                    <p><a href="https://www.google.com/maps/search/?api=1&amp;query=3802+E+3rd+St+Suite+111+Bloomington+IN+47401" rel="noopener" target="_blank">Map and directions</a></p>
+                    <p class="footer__contact"><a href="mailto:tfosterlcsw@gmail.com">tfosterlcsw@<wbr>gmail.com</a></p>
+                    <p class="footer__contact"><a href="https://www.google.com/maps/search/?api=1&amp;query=3802+E+3rd+St+Suite+111+Bloomington+IN+47401" rel="noopener" target="_blank">Map and directions</a></p>
                 </div>
                 <div>
                     <p class="footer__title">Hours</p>
                     <p>Monday to Thursday<br>9:00 a.m. to 5:00 p.m.</p>
-                    <p>In-person in Bloomington and telehealth for adults located in Indiana.</p>
+                    <p class="wide-only">In-person in Bloomington and telehealth for adults located in Indiana.</p>
                 </div>
                 <div>
                     <p class="footer__title">For clients</p>
@@ -235,7 +238,9 @@
         </div>
     </footer>
 
-    <div class="mobile-cta" role="region" aria-label="Booking"><a class="button" href="contact.html" data-track-event="book_consult_click">Book a 20-min consultation</a></div>
+    <div class="mobile-cta is-suppressed" role="region" aria-label="Booking">
+        <div class="mobile-cta__row"><span>Free 20-minute call</span><a class="button" href="contact.html" data-track-event="book_consult_click" aria-label="Book a free 20-minute call">Book</a></div>
+    </div>
 
 </body>
 
