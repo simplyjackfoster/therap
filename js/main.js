@@ -9,8 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const body = document.body;
   const navToggle = document.querySelector('.nav-toggle');
   const navList = document.getElementById('site-navigation');
-  const mobileCta = document.querySelector('.mobile-cta');
-  const fadeTargets = document.querySelectorAll('.fade-up');
+  const mobileCta = document.querySelector('.mobile-cta .button');
   const contactForms = document.querySelectorAll('[data-contact-form]');
   const portalLink = document.getElementById('portal-link');
 
@@ -21,51 +20,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return fallback;
     }
   };
-
-  const schemaData = {
-    '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
-    '@id': 'https://teresafostertherapy.com/#practice',
-    'name': 'Teresa R. Foster, L.C.S.W.',
-    'url': 'https://teresafostertherapy.com/',
-    'image': 'https://teresafostertherapy.com/img/IMG_4086.jpeg',
-    'email': 'tfosterlcsw@gmail.com',
-    'priceRange': '$$',
-    'address': {
-      '@type': 'PostalAddress',
-      'streetAddress': '3802 E 3rd St, Suite 111',
-      'addressLocality': 'Bloomington',
-      'addressRegion': 'IN',
-      'postalCode': '47401',
-      'addressCountry': 'US'
-    },
-    'geo': {
-      '@type': 'GeoCoordinates',
-      'latitude': 39.166625,
-      'longitude': -86.534531
-    },
-    'openingHoursSpecification': [
-      {
-        '@type': 'OpeningHoursSpecification',
-        'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday'],
-        'opens': '09:00',
-        'closes': '17:00'
-      }
-    ],
-    'areaServed': {
-      '@type': 'State',
-      'name': 'Indiana'
-    },
-    'sameAs': [
-      'https://www.google.com/maps/place/Teresa+R.+Foster,+L.C.S.W./@39.166625,-86.534531,17z',
-      'https://www.psychologytoday.com/us/therapists/teresa-r-foster-lcsw-bloomington-in/244796'
-    ]
-  };
-
-  const schemaScript = document.createElement('script');
-  schemaScript.type = 'application/ld+json';
-  schemaScript.textContent = JSON.stringify(schemaData);
-  document.head.appendChild(schemaScript);
 
   const ctaVariants = parseJson(body.dataset.ctaVariants, null);
   const analyticsId = document.documentElement.dataset.analyticsId || body.dataset.analyticsId;
@@ -152,80 +106,189 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   if (navToggle && navList) {
-    const closeNav = () => {
-      navToggle.setAttribute('aria-expanded', 'false');
-      navList.classList.remove('is-open');
+    const setNav = (open) => {
+      navToggle.setAttribute('aria-expanded', String(open));
+      navList.classList.toggle('is-open', open);
+      body.classList.toggle('nav-open', open);
     };
+    const isOpen = () => navToggle.getAttribute('aria-expanded') === 'true';
 
-    navToggle.addEventListener('click', () => {
-      const expanded = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', String(!expanded));
-      navList.classList.toggle('is-open');
-    });
-
-    navList.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        if (window.innerWidth <= 900) {
-          closeNav();
-        }
-      });
-    });
+    navToggle.addEventListener('click', () => setNav(!isOpen()));
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        closeNav();
+      if (event.key === 'Escape' && isOpen()) {
+        setNav(false);
+        navToggle.focus();
       }
     });
 
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 900) {
-        closeNav();
+    document.addEventListener('click', (event) => {
+      if (isOpen() && !event.target.closest('.header')) {
+        setNav(false);
       }
     });
+
+    navList.closest('.header').addEventListener('focusout', (event) => {
+      if (isOpen() && event.relatedTarget && !event.relatedTarget.closest('.header')) {
+        setNav(false);
+      }
+    });
+
+    window.matchMedia('(min-width: 68.8125em)').addEventListener('change', () => setNav(false));
   }
 
-  if (mobileCta && 'IntersectionObserver' in window) {
-    const equivalentActions = document.querySelectorAll('.hero__actions .button, .form [type="submit"]');
-    if (equivalentActions.length) {
-      const onScreen = new Set();
-      const ctaObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            onScreen.add(entry.target);
-          } else {
-            onScreen.delete(entry.target);
-          }
-        });
-        const suppressed = onScreen.size > 0;
-        mobileCta.classList.toggle('is-suppressed', suppressed);
-        mobileCta.setAttribute('aria-hidden', String(suppressed));
-        mobileCta.tabIndex = suppressed ? -1 : 0;
-      });
-      equivalentActions.forEach((element) => ctaObserver.observe(element));
+  // The header blends into the page at the top and turns solid once content passes under it.
+  // On phones the booking bar steps aside while reading down and returns on the way up.
+  let lastY = window.scrollY;
+  const onScroll = () => {
+    const y = window.scrollY;
+    body.classList.toggle('is-scrolled', y > 8);
+    if (Math.abs(y - lastY) > 6) {
+      body.classList.toggle('is-reading', y > lastY && y > 200);
+      lastY = y;
     }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const mobileBar = document.querySelector('.mobile-cta');
+  if (mobileBar && 'IntersectionObserver' in window) {
+    const equivalentActions = document.querySelectorAll('main .button[data-track-event="book_consult_click"], .fit, .invite, .footer');
+    const onScreen = new Set();
+    const ctaObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          onScreen.add(entry.target);
+        } else {
+          onScreen.delete(entry.target);
+        }
+      });
+      mobileBar.classList.toggle('is-suppressed', onScreen.size > 0);
+    });
+    equivalentActions.forEach((element) => ctaObserver.observe(element));
   }
 
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.2, rootMargin: '0px 0px -10% 0px' }
-    );
+  // Home: "I'm in Indiana, looking for help with..." Choices can describe someone's
+  // health, so they are never tracked, stored or sent.
+  const fitForm = document.querySelector('[data-fit]');
+  const fitAnswer = document.querySelector('[data-fit-answer]');
+  const fitStatus = document.querySelector('[data-fit-status]');
+  if (fitForm && fitAnswer) {
+    const rates = '$130 for the 90-minute intake, then $120 per 55-minute session.';
+    const packages = 'Packages run from $750 to $1,200, or $450 a month for ongoing support. Payment plans are available.';
+    const therapyCost = (pay, plan) => {
+      if (pay === 'network') {
+        return `I'm in network with ${plan}. Plans differ, so ask yours whether I'm covered and what your deductible and copay would be.`;
+      }
+      if (pay === 'other') {
+        return `${rates} I can give you a superbill to send to your insurer. Not every plan pays anything back, so ask yours first.`;
+      }
+      return `${rates} Limited sliding-scale spots are available, based on financial need.`;
+    };
 
-    fadeTargets.forEach((element) => {
-      if (!element.classList.contains('is-visible')) {
-        observer.observe(element);
+    const answerFor = (place, need, pay, plan) => {
+      if (need === 'coaching') {
+        return {
+          title: 'Coaching could be a fit.',
+          intro: 'We would work on values, next steps, and follow-through. Coaching is not mental health treatment.',
+          rows: [
+            ['Where', place === 'in' ? 'Virtually.' : 'Virtually, if your state permits coaching. We can confirm that in the consultation.'],
+            ['Cost', `${pay === 'self' ? '' : 'Insurance does not cover coaching. '}${packages}`],
+          ],
+          link: ['coaching.html', 'See coaching packages'],
+          book: true,
+        };
+      }
+      if (place === 'out') {
+        return {
+          title: "I can't provide therapy outside Indiana.",
+          intro: 'Therapy is only for adults who are physically in Indiana during sessions. A therapist licensed in your state is the right place to start.',
+          rows: [
+            ['If you need help now', 'Call or text <a href="tel:988">988</a>, any time.'],
+            ['Coaching', 'I offer it virtually in states that permit it, for goals and transitions. It does not replace therapy.'],
+          ],
+          link: ['coaching.html', 'Read about coaching'],
+          book: false,
+        };
+      }
+      return {
+        title: need === 'unsure' ? "You don't need the right words yet." : 'Counseling could be a fit.',
+        intro: need === 'trauma'
+          ? "I'm a Certified EMDR Therapist, and we go at your pace. You don't have to tell the whole story on the first call."
+          : 'The free 20-minute phone consultation is where we find out together.',
+        rows: [
+          ['Where', 'In person in Bloomington, or by secure telehealth anywhere in Indiana.'],
+          ['Cost', therapyCost(pay, plan)],
+        ],
+        link: ['counseling.html', 'How counseling works'],
+        book: true,
+      };
+    };
+
+    // Browsers without field-sizing give a select the width of its longest option.
+    let shown = '';
+    const updateFit = () => {
+      fitForm.querySelectorAll('select').forEach((select) => {
+        select.previousElementSibling.textContent = select.selectedOptions[0].textContent;
+      });
+      const { place, need, pay } = fitForm.elements;
+      const plan = pay.selectedOptions[0].dataset.plan;
+      const answer = answerFor(place.value, need.value, pay.value, plan);
+      const rows = answer.rows.map(([term, text]) => `<div><dt>${term}</dt><dd>${text}</dd></div>`).join('');
+      const button = answer.book ? `<a class="button" href="contact.html">${ctaVariantText || 'Book a 20-min consultation'}</a>` : '';
+      const markup = `<div><h3>${answer.title}</h3><p>${answer.intro}</p></div><div><dl>${rows}</dl><div class="actions">${button}<a class="text-link" href="${answer.link[0]}">${answer.link[1]}</a></div></div>`;
+      if (markup === shown) return;
+      shown = markup;
+      fitAnswer.innerHTML = markup;
+      const bookLink = fitAnswer.querySelector('.button');
+      if (bookLink) {
+        bookLink.addEventListener('click', () => trackEvent('book_consult_click', ctaVariantKey ? { variant: ctaVariantKey } : undefined));
+      }
+    };
+
+    // Only a visitor's own change is announced, and only its headline.
+    fitForm.addEventListener('change', () => {
+      updateFit();
+      fitStatus.textContent = `${fitAnswer.querySelector('h3').textContent} Details follow.`;
+    });
+    fitForm.addEventListener('submit', (event) => event.preventDefault());
+    window.addEventListener('pageshow', updateFit);
+    updateFit();
+  }
+
+  // Resources: six breaths, four seconds in and six out.
+  const breath = document.querySelector('[data-breath]');
+  if (breath) {
+    const cue = breath.querySelector('[data-breath-cue]');
+    const toggle = breath.querySelector('[data-breath-toggle]');
+    let timer = null;
+
+    const stop = (message) => {
+      window.clearTimeout(timer);
+      timer = null;
+      delete breath.dataset.phase;
+      cue.textContent = message;
+      toggle.textContent = 'Start again';
+    };
+    const step = (count) => {
+      if (count === 12) {
+        stop("That's one minute.");
+        return;
+      }
+      const breathingIn = count % 2 === 0;
+      breath.dataset.phase = breathingIn ? 'in' : 'out';
+      cue.textContent = breathingIn ? 'Breathe in' : 'Breathe out';
+      timer = window.setTimeout(() => step(count + 1), breathingIn ? 4000 : 6000);
+    };
+
+    toggle.addEventListener('click', () => {
+      if (timer) {
+        stop('');
+      } else {
+        toggle.textContent = 'Stop';
+        step(0);
       }
     });
-  } else {
-    fadeTargets.forEach((element) => element.classList.add('is-visible'));
   }
 
   const yearElement = document.getElementById('current-year');
@@ -243,21 +306,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const endpoint = body.dataset.contactEndpoint;
 
     const buildMessageBody = (formData) => {
-      const name = formData.get('Name') || '';
-      const email = formData.get('Email') || '';
-      const phone = formData.get('Phone') || '';
-      const message = formData.get('Message') || '';
-      return [
-        `Name: ${name}`,
-        `Email: ${email}`,
-        phone ? `Phone: ${phone}` : '',
-        '',
-        'Message:',
-        message,
-      ]
-        .filter(Boolean)
-        .join('\n');
+      const field = (name) => (formData.get(name) || '').trim();
+      const phone = field('Phone');
+      const lines = [`Name: ${field('Name')}`, `Email: ${field('Email')}`];
+      if (phone) {
+        lines.push(`Phone: ${phone}`, `Okay to leave a voicemail: ${field('Voicemail') || 'No'}`);
+      }
+      if (field('Times')) lines.push(`Good times: ${field('Times')}`);
+      if (field('Message')) lines.push('', field('Message'));
+      return lines.join('\n');
     };
+    const subject = 'Consultation request from website';
 
     contactForms.forEach((form) => {
       form.setAttribute('action', endpoint);
@@ -275,12 +334,41 @@ document.addEventListener('DOMContentLoaded', () => {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(
             () => reportStatus(successMessage),
-            () => reportStatus('Could not copy automatically — please select the text and copy it.')
+            () => reportStatus('Could not copy automatically. Please select the text and copy it.')
           );
         } else {
-          reportStatus('Could not copy automatically — please select the text and copy it.');
+          reportStatus('Could not copy automatically. Please select the text and copy it.');
         }
       };
+
+      const copyMessage = () => writeClipboard(
+        `To: ${endpoint.slice('mailto:'.length)}\nSubject: ${subject}\n\n${buildMessageBody(new FormData(form))}`,
+        `Your message was copied. Paste it into an email to ${endpoint.slice('mailto:'.length)}.`
+      );
+      const showFallback = () => {
+        fallbackPanel.hidden = false;
+        fallbackPanel.focus({ preventScroll: true });
+        fallbackPanel.scrollIntoView({ block: 'center' });
+      };
+
+      // Voicemail only matters once there is a number to call.
+      const phoneInput = form.querySelector('[name="Phone"]');
+      const voicemail = form.querySelector('[data-voicemail]');
+      if (phoneInput && voicemail) {
+        const syncVoicemail = () => { voicemail.hidden = !phoneInput.value.trim(); };
+        phoneInput.addEventListener('input', syncVoicemail);
+        window.addEventListener('pageshow', syncVoicemail);
+        syncVoicemail();
+      }
+
+      const copyFirst = form.querySelector('[data-copy-first]');
+      if (copyFirst && fallbackPanel) {
+        copyFirst.addEventListener('click', () => {
+          if (!form.reportValidity()) return;
+          showFallback();
+          copyMessage();
+        });
+      }
 
       if (fallbackPanel && endpoint.startsWith('mailto:')) {
         const emailAddress = endpoint.slice('mailto:'.length);
@@ -295,7 +383,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (copyMessageButton) {
           copyMessageButton.addEventListener('click', () => {
-            writeClipboard(buildMessageBody(new FormData(form)), 'Your message was copied — paste it into any email.');
+            copyMessage();
           });
         }
       }
@@ -306,11 +394,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (endpoint.startsWith('mailto:')) {
           event.preventDefault();
-          const subject = encodeURIComponent('Consultation request from website');
-          const mailtoUrl = `${endpoint}?subject=${subject}&body=${encodeURIComponent(buildMessageBody(formData))}`;
+          const mailtoUrl = `${endpoint}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildMessageBody(formData))}`;
 
           if (fallbackPanel) {
-            fallbackPanel.hidden = false;
+            showFallback();
           }
 
           window.location.href = mailtoUrl;

@@ -6,28 +6,30 @@ A responsive, accessibility-first marketing site for Teresa R. Foster’s counse
 
 - **Global content** lives in static HTML files at the project root (e.g., `index.html`, `counseling.html`). Each page reuses the same header/footer structure for consistency.
 - Update copy within the existing semantic structure (headings, paragraphs, lists) to preserve accessibility and SEO.
+- All styles are in `css/site.css`, with colours, type and spacing at the top. Page sections use its shared pieces (`split`, `steps`, `facts`, `offers`, `doc`, `invite`).
+- The header and footer are repeated in every HTML file. Change them in all 14 together.
 - When adding imagery, place optimized assets in `img/` and include descriptive `alt` text. Prefer WebP/AVIF; include JPEG fallbacks if necessary.
 - Licensure details and NAP (name, address, phone) appear in the footer and JSON-LD. Update all instances together to keep Google Business Profile data in sync.
 
 ## Analytics & schema
 
 - Google Analytics 4 loads when `data-analytics-id` on `<html>` or `<body>` is replaced with the production GA property (e.g., `G-XXXXXXXX`).
-- CTA clicks (`book_consult_click`), phone link taps (`call_click`), contact submissions, and portal visits emit GA4 events.
-- LocalBusiness schema is injected via `js/main.js`. Update the object there if business details change.
+- CTA clicks (`book_consult_click`), contact form use (`contact_submit`, which means the visitor's email app was opened, not that a message was sent), and portal visits emit GA4 events.
+- The business record for search engines is the JSON-LD block in the `<head>` of each page. Change it in all 14 together.
 
 ### Setting up Google Analytics 4
 
 1. In Google Analytics, create (or confirm) the GA4 property and web data stream, then copy the Measurement ID (Admin → Data streams → Web → Measurement ID).
 2. On each root-level HTML page (e.g., `index.html`, `counseling.html`), set the `data-analytics-id` attribute on the `<html>` tag to your Measurement ID (format: `G-XXXXXXXXXX`). This site already uses `G-SGB80BEZT4`.
 3. You do **not** need to paste the full GA snippet into the HTML because `js/main.js` loads `gtag.js` and calls `gtag('config', <Measurement ID>)` automatically based on the attribute.
-4. In the GA UI, turn on **Enhanced measurement** for page views. Mark `book_consult_click`, `call_click`, `contact_submit`, and `cta_variant_impression` as **Conversions** once data flows so they appear in the main reports.
+4. In the GA UI, turn on **Enhanced measurement** for page views. Mark `book_consult_click`, `contact_submit`, and `cta_variant_impression` as **Conversions** once data flows so they appear in the main reports.
 5. Deploy the site, then verify in Google Analytics → Reports → Realtime that `page_view` and the custom events are arriving from your visits.
 
 ## Client portal configuration
 
 - Set `data-portal-url` on `<body>` to the IntakeQ (or other HIPAA-compliant) portal URL.
-- `intake.html` auto-redirects to the portal and exposes a button as fallback.
-- On `contact.html`, set `data-contact-endpoint` to a mailto link or secure form endpoint. The default builds a mailto message to `tfosterlcsw@gmail.com` and reminds visitors not to include PHI.
+- `intake.html` has the button that opens the portal. It does not redirect by itself.
+- On `contact.html`, set `data-contact-endpoint` to a mailto link or secure form endpoint. The default opens a ready-to-send message to `tfosterlcsw@gmail.com` in the visitor's email app and reminds them not to include PHI. Nothing is sent until they press Send there.
 
 ## Performance & QA
 
