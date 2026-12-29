@@ -7,7 +7,7 @@ A responsive, accessibility-first marketing site for Teresa R. Foster’s counse
 - **Global content** lives in static HTML files at the project root (e.g., `index.html`, `counseling.html`). Each page reuses the same header/footer structure for consistency.
 - Update copy within the existing semantic structure (headings, paragraphs, lists) to preserve accessibility and SEO.
 - All styles are in `css/site.css`, with colours, type and spacing at the top. Page sections use its shared pieces (`split`, `steps`, `facts`, `offers`, `doc`, `invite`).
-- The header and footer are repeated in every HTML file. Change them in all 14 together.
+- The header and footer are repeated in every HTML file. Change them in all 15 together.
 - When adding imagery, place optimized assets in `img/` and include descriptive `alt` text. Prefer WebP/AVIF; include JPEG fallbacks if necessary.
 - Licensure details and NAP (name, address, phone) appear in the footer and JSON-LD. Update all instances together to keep Google Business Profile data in sync.
 
@@ -15,7 +15,7 @@ A responsive, accessibility-first marketing site for Teresa R. Foster’s counse
 
 - Google Analytics 4 loads when `data-analytics-id` on `<html>` or `<body>` is replaced with the production GA property (e.g., `G-XXXXXXXX`).
 - CTA clicks (`book_consult_click`), contact form use (`contact_submit`, which means the visitor's email app was opened, not that a message was sent), and portal visits emit GA4 events.
-- The business record for search engines is the JSON-LD block in the `<head>` of each page. Change it in all 14 together.
+- The business record for search engines is the JSON-LD block in the `<head>` of each page. Change it in all 15 together.
 
 ### Setting up Google Analytics 4
 
