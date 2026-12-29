@@ -236,7 +236,7 @@ document.addEventListener('DOMContentLoaded', () => {
       fitForm.firstElementChild.appendChild(ruler);
       fitForm.querySelectorAll('select').forEach((select) => {
         ruler.textContent = select.selectedOptions[0].textContent;
-        select.style.width = `calc(${Math.ceil(ruler.offsetWidth)}px + 1.15em)`;
+        select.style.width = `calc(${Math.ceil(ruler.offsetWidth)}px + 0.66em)`;
       });
       ruler.remove();
     };
