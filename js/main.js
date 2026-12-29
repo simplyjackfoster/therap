@@ -265,6 +265,139 @@ document.addEventListener('DOMContentLoaded', () => {
       fitStatus.textContent = `${fitAnswer.querySelector('h3').textContent} Details follow.`;
     });
     fitForm.addEventListener('submit', (event) => event.preventDefault());
+
+    // Desktop system menus tick the current choice, which clashes with the sentence.
+    // Draw the list here instead. Touch screens keep their own picker.
+    let closeMenu = null;
+    let justClosed = null;
+    const openMenu = (select) => {
+      if (closeMenu) closeMenu();
+      const menu = document.createElement('div');
+      menu.className = 'fit__menu';
+      menu.tabIndex = -1;
+      menu.setAttribute('role', 'listbox');
+      menu.setAttribute('aria-label', select.getAttribute('aria-label'));
+
+      const items = [];
+      const addOption = (option, parent) => {
+        const item = document.createElement('div');
+        item.id = `fit-${select.name}-${items.length}`;
+        item.setAttribute('role', 'option');
+        item.setAttribute('aria-selected', String(option.selected));
+        item.textContent = option.textContent;
+        parent.appendChild(item);
+        items.push(item);
+      };
+      [...select.children].forEach((child) => {
+        if (child.tagName !== 'OPTGROUP') {
+          addOption(child, menu);
+          return;
+        }
+        const group = document.createElement('div');
+        group.setAttribute('role', 'group');
+        group.setAttribute('aria-label', child.label);
+        const label = document.createElement('div');
+        label.className = 'fit__menu-label';
+        label.setAttribute('aria-hidden', 'true');
+        label.textContent = child.label;
+        group.appendChild(label);
+        [...child.children].forEach((option) => addOption(option, group));
+        menu.appendChild(group);
+      });
+
+      let active = select.selectedIndex;
+      const setActive = (index, scroll = true) => {
+        items[active].classList.remove('is-active');
+        active = Math.max(0, Math.min(items.length - 1, index));
+        items[active].classList.add('is-active');
+        menu.setAttribute('aria-activedescendant', items[active].id);
+        if (scroll) items[active].scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      };
+
+      const onOutside = (event) => {
+        if (menu.contains(event.target)) return;
+        close(false);
+        justClosed = event.target === select ? select : null;
+      };
+      const onResize = () => close(false);
+      const close = (refocus) => {
+        closeMenu = null;
+        document.removeEventListener('pointerdown', onOutside, true);
+        window.removeEventListener('resize', onResize);
+        menu.remove();
+        if (refocus) select.focus({ preventScroll: true });
+      };
+      const choose = (index) => {
+        const changed = select.selectedIndex !== index;
+        select.selectedIndex = index;
+        close(true);
+        if (changed) select.dispatchEvent(new Event('change', { bubbles: true }));
+      };
+
+      let typed = '';
+      let typedAt = 0;
+      menu.addEventListener('keydown', (event) => {
+        if (event.metaKey || event.ctrlKey) return;
+        const moves = { ArrowDown: active + 1, ArrowUp: active - 1, Home: 0, End: items.length - 1 };
+        if (event.key in moves) {
+          setActive(moves[event.key]);
+        } else if (event.key === 'Enter' || event.key === ' ') {
+          choose(active);
+        } else if (event.key === 'Escape') {
+          close(true);
+        } else if (event.key === 'Tab') {
+          // Hand focus back first, so Tab carries on from the sentence.
+          close(true);
+          return;
+        } else if (event.key.length === 1) {
+          typed = event.timeStamp - typedAt > 600 ? event.key : typed + event.key;
+          typedAt = event.timeStamp;
+          const match = items.findIndex((item) => item.textContent.toLowerCase().startsWith(typed.toLowerCase()));
+          if (match >= 0) setActive(match);
+        } else {
+          return;
+        }
+        event.preventDefault();
+      });
+      items.forEach((item, index) => {
+        item.addEventListener('pointermove', () => { if (active !== index) setActive(index, false); });
+        item.addEventListener('click', () => choose(index));
+      });
+
+      fitForm.appendChild(menu);
+      const box = select.getBoundingClientRect();
+      const formBox = fitForm.getBoundingClientRect();
+      const headerBottom = Math.max(0, document.querySelector('.header').getBoundingClientRect().bottom);
+      const below = window.innerHeight - box.bottom - 20;
+      const above = box.top - headerBottom - 20;
+      const opensUp = below < Math.min(menu.offsetHeight, 240) && above > below;
+      menu.style.maxHeight = `${Math.max(160, opensUp ? above : below)}px`;
+      menu.style.left = `${Math.max(0, Math.min(box.left - formBox.left, formBox.width - menu.offsetWidth))}px`;
+      menu.style.top = opensUp
+        ? `${box.top - formBox.top - menu.offsetHeight - 8}px`
+        : `${box.bottom - formBox.top + 8}px`;
+      setActive(active);
+      menu.focus({ preventScroll: true });
+      document.addEventListener('pointerdown', onOutside, true);
+      window.addEventListener('resize', onResize);
+      closeMenu = close;
+    };
+
+    const drawsMenu = window.matchMedia('(hover: hover) and (pointer: fine)');
+    fitForm.querySelectorAll('select').forEach((select) => {
+      select.addEventListener('mousedown', (event) => {
+        if (!drawsMenu.matches || event.button !== 0) return;
+        event.preventDefault();
+        // Pressing the word again closes its list instead of reopening it.
+        if (justClosed !== select) openMenu(select);
+        justClosed = null;
+      });
+      select.addEventListener('keydown', (event) => {
+        if (!drawsMenu.matches || !['Enter', ' ', 'ArrowDown', 'ArrowUp'].includes(event.key)) return;
+        event.preventDefault();
+        openMenu(select);
+      });
+    });
     window.addEventListener('pageshow', updateFit);
     if (needsRuler) window.addEventListener('resize', measure);
     updateFit();
