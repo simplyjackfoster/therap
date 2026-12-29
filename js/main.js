@@ -199,6 +199,19 @@ document.addEventListener('DOMContentLoaded', () => {
           book: true,
         };
       }
+      if (place === 'out' && need === 'unsure') {
+        return {
+          title: 'Coaching may be an option.',
+          intro: "I can't provide therapy outside Indiana, but I offer coaching virtually in states that permit it. The free 20-minute phone consultation is where we find out whether it suits what you need.",
+          rows: [
+            ['Coaching', `For goals, decisions, and changes in work or life. It is not mental health treatment. ${pay === 'self' ? '' : 'Insurance does not cover it. '}${packages}`],
+            ['If you want therapy', 'A therapist licensed in your state is the right place to start.'],
+            ['If you need help now', 'Call or text <a href="tel:988">988</a>, any time.'],
+          ],
+          link: ['coaching.html', 'Read about coaching'],
+          book: true,
+        };
+      }
       if (place === 'out') {
         return {
           title: "I can't provide therapy outside Indiana.",
@@ -225,7 +238,6 @@ document.addEventListener('DOMContentLoaded', () => {
       };
     };
 
-    // Browsers without field-sizing give a select the width of its longest option.
     let shown = '';
     const updateFit = () => {
       fitForm.querySelectorAll('select').forEach((select) => {
