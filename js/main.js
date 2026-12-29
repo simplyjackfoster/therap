@@ -226,24 +226,11 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Browsers without field-sizing give a select the width of its longest option.
-    const ruler = document.createElement('span');
-    ruler.style.cssText = 'position:absolute;visibility:hidden;white-space:pre;font-style:italic';
-    ruler.setAttribute('aria-hidden', 'true');
-    const needsRuler = !window.CSS || !CSS.supports('field-sizing', 'content');
-
-    const measure = () => {
-      if (!needsRuler) return;
-      fitForm.firstElementChild.appendChild(ruler);
-      fitForm.querySelectorAll('select').forEach((select) => {
-        ruler.textContent = select.selectedOptions[0].textContent;
-        select.style.width = `calc(${Math.ceil(ruler.offsetWidth)}px + 0.66em)`;
-      });
-      ruler.remove();
-    };
-
     let shown = '';
     const updateFit = () => {
-      measure();
+      fitForm.querySelectorAll('select').forEach((select) => {
+        select.previousElementSibling.textContent = select.selectedOptions[0].textContent;
+      });
       const { place, need, pay } = fitForm.elements;
       const plan = pay.selectedOptions[0].dataset.plan;
       const answer = answerFor(place.value, need.value, pay.value, plan);
@@ -266,7 +253,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     fitForm.addEventListener('submit', (event) => event.preventDefault());
     window.addEventListener('pageshow', updateFit);
-    if (needsRuler) window.addEventListener('resize', measure);
     updateFit();
   }
 
