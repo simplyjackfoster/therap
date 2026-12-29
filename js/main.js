@@ -81,8 +81,8 @@ document.addEventListener('DOMContentLoaded', () => {
       button.setAttribute('data-cta-variant', ctaVariantKey);
     });
 
+    // The phone bar is too small for either wording, so it only carries the label.
     if (mobileCta) {
-      mobileCta.textContent = ctaVariantText;
       mobileCta.setAttribute('data-cta-variant', ctaVariantKey);
     }
   }
@@ -146,21 +146,26 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
+  // The phone booking bar waits until the page's opening button (or, on a page without
+  // one, its opening section) has scrolled away, then steps aside for any other booking button.
   const mobileBar = document.querySelector('.mobile-cta');
   if (mobileBar && 'IntersectionObserver' in window) {
-    const equivalentActions = document.querySelectorAll('main .button[data-track-event="book_consult_click"], .fit, .invite, .footer');
-    const onScreen = new Set();
+    const opening = document.querySelector('main > section');
+    const start = opening.querySelector('.button[data-track-event="book_consult_click"]') || opening;
+    const inTheWay = new Set();
     const ctaObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          onScreen.add(entry.target);
+      entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
+        const stillAhead = target === start && boundingClientRect.top > 0;
+        if (isIntersecting || stillAhead) {
+          inTheWay.add(target);
         } else {
-          onScreen.delete(entry.target);
+          inTheWay.delete(target);
         }
       });
-      mobileBar.classList.toggle('is-suppressed', onScreen.size > 0);
+      mobileBar.classList.toggle('is-suppressed', inTheWay.size > 0);
     });
-    equivalentActions.forEach((element) => ctaObserver.observe(element));
+    new Set([start, ...document.querySelectorAll('main .button[data-track-event="book_consult_click"], .fit, .invite, .footer')])
+      .forEach((element) => ctaObserver.observe(element));
   }
 
   // Home: "I'm in Indiana, looking for help with..." Choices can describe someone's
@@ -225,7 +230,8 @@ document.addEventListener('DOMContentLoaded', () => {
           ? "I'm a Certified EMDR Therapist, and we go at your pace. You don't have to tell the whole story on the first call."
           : 'The free 20-minute phone consultation is where we find out together.',
         rows: [
-          ['Where', 'In person in Bloomington, or by secure telehealth anywhere in Indiana.'],
+          // Phones show this just above the sentence, so they leave it out here.
+          ['Where', 'In person in Bloomington, or by secure telehealth anywhere in Indiana.', 'wide-only'],
           ['Cost', therapyCost(pay, plan)],
         ],
         link: ['counseling.html', 'How counseling works'],
@@ -241,7 +247,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const { place, need, pay } = fitForm.elements;
       const plan = pay.selectedOptions[0].dataset.plan;
       const answer = answerFor(place.value, need.value, pay.value, plan);
-      const rows = answer.rows.map(([term, text]) => `<div><dt>${term}</dt><dd>${text}</dd></div>`).join('');
+      const rows = answer.rows.map(([term, text, only]) => `<div${only ? ` class="${only}"` : ''}><dt>${term}</dt><dd>${text}</dd></div>`).join('');
       const button = answer.book ? `<a class="button" href="contact.html">${ctaVariantText || 'Book a 20-min consultation'}</a>` : '';
       const markup = `<div><h3>${answer.title}</h3><p>${answer.intro}</p></div><div><dl>${rows}</dl><div class="actions">${button}<a class="text-link" href="${answer.link[0]}">${answer.link[1]}</a></div></div>`;
       if (markup === shown) return;
@@ -320,6 +326,7 @@ document.addEventListener('DOMContentLoaded', () => {
         lines.push(`Phone: ${phone}`, `Okay to leave a voicemail: ${field('Voicemail') || 'No'}`);
       }
       if (field('Topic')) lines.push(`Asking about: ${field('Topic')}`);
+      if (field('State') && field('Topic') !== 'Therapy') lines.push(`State: ${field('State')}`);
       const times = formData.getAll('Times');
       if (times.length) lines.push(`Good times: ${times.join(', ')}`);
       if (field('Message')) lines.push('', field('Message'));
@@ -370,10 +377,62 @@ document.addEventListener('DOMContentLoaded', () => {
         syncVoicemail();
       }
 
+      // Coaching depends on the visitor's state. Therapy is only in Indiana, so it doesn't ask.
+      const stateGroup = form.querySelector('[data-state]');
+      if (stateGroup) {
+        const syncState = () => {
+          const topic = form.querySelector('[name="Topic"]:checked');
+          stateGroup.hidden = !topic || topic.value === 'Therapy';
+        };
+        form.addEventListener('change', syncState);
+        window.addEventListener('pageshow', syncState);
+        syncState();
+      }
+
+      // Written errors beside each field replace the browser's own bubbles.
+      form.noValidate = true;
+      const problemWith = (input) => {
+        const value = input.value.trim();
+        if (input.name === 'Name' && !value) return 'Please enter your name.';
+        if (input.name === 'Email' && !value) return 'Please enter your email address, so I can reply.';
+        if (input.name === 'Email' && !input.validity.valid) return 'Please check your email address. It should look like name@example.com.';
+        if (input.name === 'Phone' && value && value.replace(/\D/g, '').length < 7) return 'Please check the phone number, or leave it blank.';
+        return '';
+      };
+      const checkedInputs = [...form.querySelectorAll('.form__error')].map((error) => {
+        const input = error.parentElement.querySelector('input');
+        const describedBy = input.getAttribute('aria-describedby') || '';
+        const show = () => {
+          const problem = problemWith(input);
+          error.textContent = problem;
+          error.hidden = !problem;
+          if (problem) {
+            input.setAttribute('aria-invalid', 'true');
+            input.setAttribute('aria-describedby', `${describedBy} ${error.id}`.trim());
+          } else {
+            input.removeAttribute('aria-invalid');
+            if (describedBy) {
+              input.setAttribute('aria-describedby', describedBy);
+            } else {
+              input.removeAttribute('aria-describedby');
+            }
+          }
+          return !problem;
+        };
+        // Once a field is marked, it clears as soon as it is put right.
+        input.addEventListener('input', () => { if (!error.hidden) show(); });
+        return { input, show };
+      });
+      const isComplete = () => {
+        const wrong = checkedInputs.filter(({ show }) => !show());
+        if (wrong.length) wrong[0].input.focus();
+        return !wrong.length;
+      };
+
       const copyFirst = form.querySelector('[data-copy-first]');
       if (copyFirst && fallbackPanel) {
         copyFirst.addEventListener('click', () => {
-          if (!form.reportValidity()) return;
+          if (!isComplete()) return;
           showFallback();
           copyMessage();
         });
@@ -398,6 +457,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       form.addEventListener('submit', (event) => {
+        if (!isComplete()) {
+          event.preventDefault();
+          return;
+        }
         const formData = new FormData(form);
         trackEvent('contact_submit', { label: 'contact_form' });
 
