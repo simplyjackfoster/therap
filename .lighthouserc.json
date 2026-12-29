@@ -4,6 +4,7 @@
       "url": [
         "http://localhost:8080/index.html",
         "http://localhost:8080/counseling.html",
+        "http://localhost:8080/emdr-therapy.html",
         "http://localhost:8080/coaching.html",
         "http://localhost:8080/contact.html",
         "http://localhost:8080/intake.html",
