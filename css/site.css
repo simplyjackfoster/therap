@@ -55,11 +55,11 @@
      groups, --section separates ideas. */
   --s1: 0.5rem;
   --s2: 1rem;
-  --s3: 1.5rem;
-  --s4: 2rem;
-  --s5: 3rem;
-  --s6: 4.5rem;
-  --section: clamp(4rem, 7vw, 6.5rem);
+  --s3: 1.25rem;
+  --s4: 1.75rem;
+  --s5: 2.25rem;
+  --s6: 3.25rem;
+  --section: clamp(2.75rem, 4.6vw, 4.25rem);
   --gutter: clamp(1.25rem, 4.4vw, 4rem);
   --wrap: 1200px;
   --measure: 62ch;
@@ -297,7 +297,7 @@ html:not(.js) :is(.fit, .mobile-cta, [data-needs-js], .breath .button, .breath__
 
 .page-head { background: var(--sky) linear-gradient(var(--sky), var(--paper)); }
 .page-head__inner { display: grid; }
-.page-head__text { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.page-head__text { padding-block: clamp(2rem, 3.8vw, 3.25rem); }
 .page-head h1 { max-width: 17ch; }
 .page-head .lede { margin-top: var(--s3); }
 .page-head .actions { margin-top: var(--s4); }
@@ -308,7 +308,7 @@ html:not(.js) :is(.fit, .mobile-cta, [data-needs-js], .breath .button, .breath__
   .page-head--photo .page-head__text { grid-row: 1; align-self: center; }
   .page-head__photo { grid-column: 2; margin-inline: 0 calc(-1 * max(var(--gutter), (100vw - var(--wrap)) / 2)); }
   /* The photo fills whatever height the text needs. */
-  .page-head__photo { position: relative; min-height: 26rem; }
+  .page-head__photo { position: relative; min-height: 23rem; }
   .page-head__photo img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
 }
 
@@ -330,7 +330,7 @@ html:not(.js) :is(.fit, .mobile-cta, [data-needs-js], .breath .button, .breath__
 
 /* Label and value rows. */
 .facts { border-top: 1px solid var(--line); }
-.facts > div { display: grid; gap: 0.15rem; padding-block: 1.1rem; border-bottom: 1px solid var(--line); }
+.facts > div { display: grid; gap: 0.15rem; padding-block: 0.85rem; border-bottom: 1px solid var(--line); }
 .facts dt { font-weight: 600; }
 .facts dd { margin: 0; color: var(--ink-soft); }
 @media (min-width: 720.02px) { .facts > div { grid-template-columns: 11rem 1fr; gap: var(--s3); } }
@@ -364,7 +364,7 @@ html:not(.js) :is(.fit, .mobile-cta, [data-needs-js], .breath .button, .breath__
 /* Only scrolls sideways when text is enlarged a lot. */
 .table-wrap { overflow-x: auto; }
 .table { width: 100%; border-collapse: collapse; }
-.table th, .table td { padding: 1rem 1rem 1rem 0; border-bottom: 1px solid var(--line); text-align: left; }
+.table th, .table td { padding: 0.8rem 1rem 0.8rem 0; border-bottom: 1px solid var(--line); text-align: left; }
 .table thead th { font-size: 0.9375rem; color: var(--ink-soft); font-weight: 600; }
 .table tbody th { font-weight: 600; }
 .table th:last-child, .table td:last-child { padding-right: 0; text-align: right; font-variant-numeric: lining-nums tabular-nums; }
@@ -372,7 +372,7 @@ html:not(.js) :is(.fit, .mobile-cta, [data-needs-js], .breath .button, .breath__
 
 /* Help lines: what it is, then Call and Text as separate controls with the number in view. */
 .help-lines { padding: 0; list-style: none; border-top: 1px solid var(--line-strong); }
-.help-lines > li { display: grid; gap: 0.75rem var(--s3); align-items: center; padding-block: 1.1rem; border-bottom: 1px solid var(--line-strong); line-height: 1.45; }
+.help-lines > li { display: grid; gap: 0.75rem var(--s3); align-items: center; padding-block: 0.9rem; border-bottom: 1px solid var(--line-strong); line-height: 1.45; }
 .help-lines b { font-weight: 600; }
 .help-lines__do { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .help-lines__do a { display: inline-flex; align-items: center; gap: 0.3em; min-height: 48px; padding: 0.5rem 1.15rem; border: 1px solid var(--pine); border-radius: 999px; font: 600 1.0625rem/1.25 var(--sans); text-decoration: none; }
@@ -432,10 +432,10 @@ html:not(.js) :is(.fit, .mobile-cta, [data-needs-js], .breath .button, .breath__
 
 /* Closing invitation --------------------------------------------------- */
 
-.invite { --on: #fff; --on-soft: #efe4e4; --button: #fff; --on-button: var(--night); --button-hover: #f7dccb; position: relative; isolation: isolate; display: grid; align-items: end; min-height: min(46rem, 58vw); overflow: hidden; background: var(--night); color: var(--on); }
+.invite { --on: #fff; --on-soft: #efe4e4; --button: #fff; --on-button: var(--night); --button-hover: #f7dccb; position: relative; isolation: isolate; display: grid; align-items: end; min-height: min(34rem, 44vw); overflow: hidden; background: var(--night); color: var(--on); }
 .invite::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url("../img/dusk-square.webp") 50% 0 / cover no-repeat; }
 .invite::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(transparent 22%, rgb(27 18 32 / 0.72) 58%, var(--night) 98%); }
-.invite .wrap { padding-block: clamp(12rem, 24vw, 21rem) var(--s6); }
+.invite .wrap { padding-block: clamp(9rem, 15vw, 13rem) var(--s6); }
 .invite h2 { max-width: 17ch; color: var(--on); }
 .invite p { margin-top: var(--s2); color: var(--on-soft); }
 .invite a:not(.button) { color: var(--on); }
@@ -446,7 +446,7 @@ html:not(.js) :is(.fit, .mobile-cta, [data-needs-js], .breath .button, .breath__
 /* The dusk photograph belongs to the home page. Elsewhere the close is one calm band. */
 .invite--quiet { min-height: 0; background: var(--night) linear-gradient(100deg, #3a2234, var(--night) 70%); }
 .invite--quiet::before, .invite--quiet::after { content: none; }
-.invite--quiet .wrap { display: grid; gap: var(--s3); padding-block: clamp(3.5rem, 7vw, 6rem); }
+.invite--quiet .wrap { display: grid; gap: var(--s3); padding-block: clamp(2.5rem, 4.2vw, 3.75rem); }
 .invite--quiet h2 { max-width: 18ch; font-size: clamp(2.125rem, 4vw, 3.25rem); }
 .invite--quiet p, .invite--quiet .actions { margin-top: 0; }
 @media (min-width: 880px) {
@@ -503,10 +503,12 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
 
 /* Text sits in the open sky; the photograph fades up into it. */
 .scene { position: relative; overflow: hidden; background: var(--lake-sky) linear-gradient(var(--sky), var(--lake-sky) 70%); }
-.scene__text { position: relative; z-index: 1; padding-block: clamp(2.5rem, 5vw, 4.5rem) 0; }
+.scene__text { position: relative; z-index: 1; padding-block: clamp(2rem, 3.6vw, 3.25rem) 0; }
 .scene__photo img { width: 100%; margin-top: clamp(-7rem, -6vw, -1rem); aspect-ratio: 1694 / 907; object-fit: cover; -webkit-mask-image: linear-gradient(transparent, #000 26%); mask-image: linear-gradient(transparent, #000 26%); }
 .scene--meadow { background: var(--meadow-sky) linear-gradient(var(--meadow), var(--meadow-sky) 75%); }
-.scene--meadow .scene__photo img { aspect-ratio: 1800 / 830; object-position: 50% 100%; }
+.scene--meadow .scene__photo img { aspect-ratio: 1800 / 660; object-position: 50% 100%; }
+/* A shallower photograph keeps the first section in reach. The peak stays in frame, below the links. */
+@media (min-width: 720.02px) { .scene--lake .scene__photo img { margin-top: -1.5rem; aspect-ratio: 1694 / 600; object-position: 50% 15%; } }
 .scene .soft, .scene .lede { color: var(--scene-text); }
 .scene .lede { margin-top: var(--s3); }
 .scene .stack > p { max-width: 58ch; }
@@ -525,7 +527,7 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
 /* Between phone and desktop the headline stays above the portrait. */
 @media (min-width: 720.02px) and (max-width: 879.98px) { .dawn__inner h1 { grid-row: 1; } }
 @media (min-width: 880px) {
-  .dawn { display: grid; min-height: clamp(41rem, calc(100svh - var(--header-height)), 54rem); }
+  .dawn { display: grid; min-height: clamp(38rem, calc(90svh - var(--header-height)), 46rem); }
   .dawn__inner { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto auto auto 1fr; column-gap: clamp(2rem, 5vw, 5rem); align-items: start; padding-block: clamp(2.5rem, 7vh, 5rem) clamp(2rem, 5vh, 3.5rem); }
   .dawn__inner > * { grid-column: 1; }
   .dawn__inner h1, .dawn__inner .actions, .dawn__where { grid-column: 1; }
@@ -533,7 +535,7 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
   .dawn__inner .lede { max-width: 40ch; }
   .dawn__portrait img { object-position: 68% 0; }
   .dawn__portrait { grid-column: 2; grid-row: 1 / -1; justify-self: end; width: min(100%, 27rem); }
-  .dawn .scene__photo { position: absolute; inset: 28rem 0 0; }
+  .dawn .scene__photo { position: absolute; inset: 25rem 0 0; }
   .dawn .scene__photo img { height: 100%; margin: 0; aspect-ratio: auto; object-position: 50% 12%; animation: none; }
 }
 
@@ -541,7 +543,7 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
 .wave { position: absolute; left: 0; bottom: calc(100% - 1px); width: 200%; height: clamp(26px, 4.4vw, 68px); fill: currentColor; pointer-events: none; }
 
 /* The sentence a visitor completes. */
-.fit { position: relative; overflow-x: clip; overflow-y: visible; background: var(--water) linear-gradient(var(--water), var(--water-deep)); color: #fff; padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+.fit { position: relative; overflow-x: clip; overflow-y: visible; background: var(--water) linear-gradient(var(--water), var(--water-deep)); color: #fff; padding-block: clamp(2.5rem, 4.2vw, 3.75rem); }
 .fit h2 { color: #fff; font: 500 var(--t-body)/1.5 var(--sans); letter-spacing: 0; }
 .fit__sentence { max-width: 27ch; margin-top: var(--s2); font: 360 clamp(1.9375rem, 4.4vw, 3.625rem)/1.34 var(--serif); letter-spacing: -0.02em; text-wrap: wrap; }
 .fit__pick { position: relative; display: inline-block; max-width: 100%; padding: 0 0.56em 0.02em 0; border-bottom: 2px solid #f0c674; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1h8L5 5z' fill='%23f0c674' stroke='%23f0c674' stroke-linejoin='round'/%3E%3C/svg%3E") right 0.1em bottom 0.4em / 0.27em no-repeat; color: #ffe3ab; font-style: italic; line-height: 1.12; }
@@ -588,6 +590,7 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
 .begins__note { margin-top: var(--s5); }
 .bleed { position: relative; margin-top: 0; }
 .bleed img { width: 100%; aspect-ratio: 1800 / 860; object-fit: cover; object-position: 50% 100%; -webkit-mask-image: linear-gradient(transparent, #000 38%); mask-image: linear-gradient(transparent, #000 38%); }
+@media (min-width: 720.02px) { .bleed img { aspect-ratio: 1800 / 620; } }
 
 /* Teresa, in her own words. */
 .meet .statement { margin-top: var(--s3); }
@@ -604,7 +607,7 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
 .evening + .invite { background: var(--night) linear-gradient(var(--dusk) 6rem, var(--night) 40%); }
 
 /* One slow minute. */
-.breath { position: relative; isolation: isolate; overflow: hidden; background: var(--sky); padding-block: var(--section) calc(var(--section) + 6rem); }
+.breath { position: relative; isolation: isolate; overflow: hidden; background: var(--sky); padding-block: var(--section) calc(var(--section) + 5rem); }
 .breath__water { position: absolute; inset: 0; z-index: -1; color: var(--breath-water); background: currentColor; transform: translateY(84%); transition: transform 1.2s ease-in-out; }
 .breath[data-phase="in"] .breath__water { transform: translateY(26%); transition: transform 4s cubic-bezier(0.45, 0, 0.55, 1); }
 .breath[data-phase="out"] .breath__water { transform: translateY(84%); transition: transform 6s cubic-bezier(0.45, 0, 0.55, 1); }
@@ -619,10 +622,12 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
   @supports (animation-timeline: view()) {
     .wave { animation: drift linear both; animation-timeline: view(); }
     .bleed img, .scene__photo img { animation: settle linear both; animation-timeline: view(); animation-range: entry 0% exit 60%; }
+    .scene--lake:not(.dawn) .scene__photo img { animation-name: settle-lake; }
   }
 }
 @keyframes drift { from { transform: translateX(0); } to { transform: translateX(-28%); } }
 @keyframes settle { from { object-position: 50% 100%; } to { object-position: 50% 70%; } }
+@keyframes settle-lake { from { object-position: 50% 25%; } to { object-position: 50% 5%; } }
 @media (prefers-reduced-motion: reduce) { .breath .breath__water { transform: translateY(60%) !important; } }
 
 /* Phones ------------------------------------------------------------------
@@ -636,7 +641,7 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
     --t-item: min(1.3125rem, 8.5vw);
     --t-lede: 1.125rem;
     --t-body: 1.0625rem;
-    --section: 48px;
+    --section: 40px;
     --gutter: 20px;
     --radius: 12px;
     --header-height: 60px;
@@ -657,7 +662,7 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
   .label, .narrow-label { font: 600 0.9375rem/1.35 var(--sans); letter-spacing: 0; color: var(--ink); }
   .narrow-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-  /* Space: 12 from heading to text, 24 between items, 48 between ideas. */
+  /* Space: 12 from heading to text, 24 between items, 40 between ideas. */
   .stack > h2 + * { margin-top: 12px; }
   .stack > * + h3 { margin-top: 24px; }
   .stack > * + .actions, .stack > * + .note { margin-top: 24px; }
@@ -688,16 +693,16 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
 
   /* Opening section of an inner page */
   .page-head { background: var(--field, var(--paper)); }
-  .page-head__text { padding-block: 28px 40px; }
+  .page-head__text { padding-block: 24px 28px; }
   .page-head .lede, .scene .lede { margin-top: 12px; }
   .page-head .actions, .scene .actions { margin-top: 24px; }
   .page-head__photo img { aspect-ratio: 39 / 30; object-position: 50% 20%; }
   .page-head--photo .page-head__text { padding-top: 24px; }
-  .page-head:not(.page-head--form) + .section:not(.section--field) { padding-top: 48px; }
+  .page-head:not(.page-head--form) + .section:not(.section--field) { padding-top: var(--section); }
   body:not([class*="field-"]) .page-head + .section:not(.section--field) { padding-top: 0; }
 
   .scene, .scene--meadow { background: var(--field); }
-  .scene__text { padding-block: 28px 32px; }
+  .scene__text { padding-block: 24px 28px; }
   .scene__photo img { aspect-ratio: 39 / 25; margin-top: 0; object-position: 50% 62%; -webkit-mask-image: none; mask-image: none; }
   .scene--meadow .scene__text { padding-bottom: 0; }
   .scene--meadow .scene__photo img { aspect-ratio: 1; margin-top: 12px; -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
@@ -711,12 +716,12 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
   .dawn .lede { margin-top: 12px; }
   .dawn .actions { margin-top: 20px; }
   .dawn .scene__photo { display: none; }
-  .glance { padding-block: 40px 24px; }
+  .glance { padding-block: 32px 20px; }
   .glance .text-link { margin-top: 12px; }
 
   /* The lake's own water darkens into the sentence. */
-  .fit { padding-block: 0 48px; background: var(--water) linear-gradient(var(--water), var(--water-deep)); }
-  .fit::before { content: ""; display: block; height: 220px; background: linear-gradient(transparent 45%, var(--water) 98%), url("../img/lake-water.webp") 50% 40% / cover no-repeat; }
+  .fit { padding-block: 0 var(--section); background: var(--water) linear-gradient(var(--water), var(--water-deep)); }
+  .fit::before { content: ""; display: block; height: 176px; background: linear-gradient(transparent 45%, var(--water) 98%), url("../img/lake-water.webp") 50% 40% / cover no-repeat; }
   .fit h2 { margin-top: 16px; font: 600 1.0625rem/1.5 var(--sans); }
   /* Each choice has its own line, under the words that lead into it. */
   .fit__sentence { max-width: none; margin-top: 16px; font-size: min(1.3125rem, 8vw); line-height: 1.3; letter-spacing: -0.005em; color: #d9e6ee; }
@@ -821,7 +826,7 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
 
   /* Contact: colour behind the title only, the form on paper. */
   .page-head--form { background: none; }
-  .page-head--form .split { gap: 32px; padding-block: 0 48px; }
+  .page-head--form .split { gap: 32px; padding-block: 0 var(--section); }
   .page-head--form .split > .stack { margin-inline: calc(-1 * var(--gutter)); padding: 28px var(--gutter) 20px; background: var(--field); }
   .page-head--form .stack > * + p { margin-top: 12px; }
   .form label, .form legend { font-size: var(--t-small); line-height: 1.35; }
@@ -834,8 +839,8 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
   .form__helper { line-height: 1.47; }
   .page-head .form__fallback { background: var(--field); }
 
-  .breath { padding-block: 48px 0; }
-  .breath .wrap { display: flex; flex-direction: column; min-height: 25rem; }
+  .breath { padding-block: var(--section) 0; }
+  .breath .wrap { display: flex; flex-direction: column; min-height: 23rem; }
   .breath .lede { margin-top: 12px; }
   .breath .button { margin-top: 24px; }
   .breath__cue { order: 1; margin-top: 32px; font-size: min(2.5rem, 12vw); }
@@ -846,13 +851,13 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
 
   /* Page close. The courthouse at dusk is for home; other pages close on their own colour. */
   .invite { min-height: 0; }
-  .invite::before { bottom: auto; height: 27rem; background-image: url("../img/dusk-square-tall.webp"); background-position: 50% 12%; }
-  .invite::after { background: linear-gradient(transparent 9rem, var(--night) 25rem); }
-  .invite .wrap { padding-block: 330px 48px; }
+  .invite::before { bottom: auto; height: 23rem; background-image: url("../img/dusk-square-tall.webp"); background-position: 50% 12%; }
+  .invite::after { background: linear-gradient(transparent 7rem, var(--night) 21rem); }
+  .invite .wrap { padding-block: 264px var(--section); }
   .invite p { margin-top: 12px; }
   .invite .actions { margin-top: 24px; }
   .invite--quiet { --on: var(--ink); --on-soft: var(--ink); --button: var(--pine); --on-button: var(--on-pine); --button-hover: var(--pine-deep); background: var(--field, none); }
-  .invite--quiet .wrap { gap: 12px; padding-block: 48px; }
+  .invite--quiet .wrap { gap: 12px; padding-block: var(--section); }
   .invite--quiet h2 { font-size: var(--t-section); }
   .invite--quiet p { margin-top: 0; }
   .invite--quiet .actions { margin-top: 12px; }
