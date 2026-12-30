@@ -28,8 +28,8 @@ A responsive, accessibility-first marketing site for Teresa R. Foster’s counse
 
 ## Client portal configuration
 
-- Set `data-portal-url` on `<body>` to the IntakeQ (or other HIPAA-compliant) portal URL.
-- `intake.html` has the button that opens the portal. It does not redirect by itself.
+- Every "Client portal" link opens the portal itself, in a new tab. The address is in each of those links and in `data-portal-url` on `<body>`. To change it, find and replace it in every HTML file (inside a link, `&` is written `&amp;`).
+- `intake.html` is no longer linked from the site. It still works for old bookmarks and search results, and its button opens the portal.
 - On `contact.html`, set `data-contact-endpoint` to a mailto link or secure form endpoint. The default opens a ready-to-send message to `tfosterlcsw@gmail.com` in the visitor's email app and reminds them not to include PHI. Nothing is sent until they press Send there.
 
 ## Script
