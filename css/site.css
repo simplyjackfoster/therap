@@ -8,7 +8,9 @@
 @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 200 800; font-display: swap; src: url("../fonts/Newsreader-italic-latin-var.woff2") format("woff2"); }
 @font-face { font-family: "Schibsted Grotesk"; font-style: normal; font-weight: 400 900; font-display: swap; src: url("../fonts/SchibstedGrotesk-latin-var.woff2") format("woff2"); }
 
+/* One light palette everywhere. "only" also asks browsers that darken pages themselves to leave it alone. */
 :root {
+  color-scheme: only light;
   --paper: #fcf9f2;
   --mist: #f3ecdf;
   --mist-deep: #e6dcc9;
@@ -25,7 +27,6 @@
   --line: #ddd3c1;
   --line-strong: #cbbfa8;
   --meadow: #f4ecdf;
-  --peach: #f6e3d3;
   --dusk: #f5d8c4;
   --dusk-line: #d3b9a4;
   --on-pine: #fff;
@@ -65,46 +66,6 @@
   --measure: 62ch;
   --radius: 6px;
   --header-height: 76px;
-}
-
-/* The same day after dark, on phones only (upright, then sideways). Computers and
-   tablets always get the light site. Only the palette changes, so new styles should use the
-   names above. The sentence tool, home close and footer are dark in both. */
-@media screen and (prefers-color-scheme: dark) and (pointer: coarse) and (max-width: 720px),
-  screen and (prefers-color-scheme: dark) and (pointer: coarse) and (max-height: 500px) {
-  :root {
-    color-scheme: dark;
-    --paper: #12191b;
-    --mist: #1e282a;
-    --mist-deep: #2b383a;
-    --sky: #152c3a;
-    --water: #123c56;
-    --night: #0d0a12;
-    --pine: #a8d2c3;
-    --pine-deep: #c6e6da;
-    --grass: #c89a45;
-    --rust: #e3a578;
-    --ink: #ede8dd;
-    --ink-soft: #b3b8b1;
-    --line: #2f3b3d;
-    --line-strong: #435154;
-    --meadow: #29251d;
-    --peach: #30231f;
-    --dusk: #3b2526;
-    --dusk-line: #6a4c49;
-    --on-pine: #10221d;
-    --pine-press: #8dbcac;
-    --control: #0c1214;
-    --control-line: #7f8e8b;
-    --error: #ffae9b;
-    --lake-sky: #21506c;
-    --meadow-sky: #4a4344;
-    --scene-text: #dbe0dc;
-    --lake-em: #a9d6f2;
-    --meadow-em: #e3a578;
-    --breath-water: #1f4c66;
-  }
-  img { filter: brightness(0.88); }
 }
 
 *,
@@ -632,7 +593,7 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
 
 /* Phones ------------------------------------------------------------------
    Photographs run the full width of the screen and words sit on plain paper beneath.
-   Each page has one colour (--field). Boxes are only for things to choose or fill in. */
+   Colours match wider screens. Boxes are only for things to choose or fill in. */
 
 @media (max-width: 720px) {
   :root {
@@ -646,16 +607,13 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
     --radius: 12px;
     --header-height: 60px;
   }
-  .field-sky { --field: var(--sky); }
-  .field-meadow { --field: var(--meadow); }
-  .field-peach { --field: var(--peach); }
 
   /* Type */
   body { line-height: 1.53; }
   h1 { line-height: 1.12; letter-spacing: -0.02em; font-weight: 420; }
   h2 { line-height: 1.15; letter-spacing: -0.014em; font-weight: 440; }
   h3 { line-height: 1.24; letter-spacing: -0.005em; font-weight: 480; }
-  h1 em, h2 em, .scene h1 em { color: inherit; font-style: inherit; font-weight: inherit; white-space: normal; }
+  h1 em, h2 em, .scene h1 em { font-style: inherit; font-weight: inherit; white-space: normal; }
   .lede, .scene .lede, .scene .soft, .breath .soft { color: var(--ink); }
   .soft, .facts dd, .steps p, .climb p, .offers__detail { color: inherit; }
   .statement { max-width: none; font: 400 min(1.4375rem, 9vw)/1.35 var(--serif); letter-spacing: -0.008em; }
@@ -667,9 +625,6 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
   .stack > * + h3 { margin-top: 24px; }
   .stack > * + .actions, .stack > * + .note { margin-top: 24px; }
   .split { gap: 12px; }
-  .section--tint { background: none; }
-  .section--field { background: var(--field, none); }
-  .section:not(.section--field) + .section:not(.section--field) { padding-top: 0; }
 
   /* Buttons and links */
   .button { padding-inline: 1rem; transition: transform 100ms ease, background-color 100ms ease; }
@@ -680,7 +635,7 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
   .text-link:active { color: var(--pine-deep); text-decoration-thickness: 3px; }
 
   /* Header. With text enlarged so far that it would fill the screen, it scrolls away instead. */
-  .header, .has-scene--meadow .header { top: min(0px, (100vw - 17rem) * 999); container: header / inline-size; background: var(--paper); }
+  .header, .has-scene--meadow .header { top: min(0px, (100vw - 17rem) * 999); container: header / inline-size; }
   .nav-open .header { top: 0; }
   .header__inner { gap: 8px; }
   .brand { min-width: 0; white-space: normal; }
@@ -692,23 +647,20 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
   .nav-toggle[aria-expanded="true"] { background: none; }
 
   /* Opening section of an inner page */
-  .page-head { background: var(--field, var(--paper)); }
   .page-head__text { padding-block: 24px 28px; }
   .page-head .lede, .scene .lede { margin-top: 12px; }
   .page-head .actions, .scene .actions { margin-top: 24px; }
   .page-head__photo img { aspect-ratio: 39 / 30; object-position: 50% 20%; }
   .page-head--photo .page-head__text { padding-top: 24px; }
-  .page-head:not(.page-head--form) + .section:not(.section--field) { padding-top: var(--section); }
-  body:not([class*="field-"]) .page-head + .section:not(.section--field) { padding-top: 0; }
+  .page-head + .section:not(.section--tint) { padding-top: 0; }
 
-  .scene, .scene--meadow { background: var(--field); }
   .scene__text { padding-block: 24px 28px; }
   .scene__photo img { aspect-ratio: 39 / 25; margin-top: 0; object-position: 50% 62%; -webkit-mask-image: none; mask-image: none; }
   .scene--meadow .scene__text { padding-bottom: 0; }
   .scene--meadow .scene__photo img { aspect-ratio: 1; margin-top: 12px; -webkit-mask-image: linear-gradient(transparent, #000 34%); mask-image: linear-gradient(transparent, #000 34%); }
 
   /* Home: her photograph first, then who she helps and the button. */
-  .dawn { background: none; }
+  .dawn { background: linear-gradient(var(--sky) 40%, var(--paper)); }
   .dawn__inner { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: 0; }
   .dawn__portrait { grid-column: 1; margin-inline: calc(-1 * var(--gutter)); }
   .dawn__portrait img { height: clamp(200px, 74vw, 40svh); aspect-ratio: auto; border-radius: 0; object-position: 50% 18%; }
@@ -780,8 +732,7 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
   .list--numbered > li { counter-increment: question; display: grid; grid-template-columns: min(1.75rem, 9vw) minmax(0, 1fr); }
   .list--numbered > li::before { content: counter(question); font: 440 1.3125rem/1.2 var(--serif); font-variant-numeric: lining-nums; }
 
-  .note, .form__fallback { padding: 16px; background: var(--field, var(--mist)); }
-  .section--field .note { background: var(--paper); }
+  .note, .form__fallback { padding: 16px; }
 
   /* Coaching packages: open rows with name and price on one line. */
   .stack > * + .offers { margin-top: 8px; }
@@ -827,7 +778,7 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
   /* Contact: colour behind the title only, the form on paper. */
   .page-head--form { background: none; }
   .page-head--form .split { gap: 32px; padding-block: 0 var(--section); }
-  .page-head--form .split > .stack { margin-inline: calc(-1 * var(--gutter)); padding: 28px var(--gutter) 20px; background: var(--field); }
+  .page-head--form .split > .stack { margin-inline: calc(-1 * var(--gutter)); padding: 28px var(--gutter) 20px; background: linear-gradient(var(--sky), var(--paper)); }
   .page-head--form .stack > * + p { margin-top: 12px; }
   .form label, .form legend { font-size: var(--t-small); line-height: 1.35; }
   .form .chip, .form .check { font-size: 1rem; }
@@ -837,7 +788,6 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
   .form .actions { margin-top: 0; }
   .chips + .chips { margin-top: 0; }
   .form__helper { line-height: 1.47; }
-  .page-head .form__fallback { background: var(--field); }
 
   .breath { padding-block: var(--section) 0; }
   .breath .wrap { display: flex; flex-direction: column; min-height: 23rem; }
@@ -849,24 +799,20 @@ p a[href^="tel:"] { padding: 0.6rem 0.35rem; margin-inline: -0.35rem; }
   .doc > .split { padding-block: 0; border: 0; }
   .doc > .split + .split { margin-top: 32px; }
 
-  /* Page close. The courthouse at dusk is for home; other pages close on their own colour. */
+  /* Page close. The courthouse at dusk is for home. */
   .invite { min-height: 0; }
   .invite::before { bottom: auto; height: 23rem; background-image: url("../img/dusk-square-tall.webp"); background-position: 50% 12%; }
   .invite::after { background: linear-gradient(transparent 7rem, var(--night) 21rem); }
   .invite .wrap { padding-block: 264px var(--section); }
   .invite p { margin-top: 12px; }
   .invite .actions { margin-top: 24px; }
-  .invite--quiet { --on: var(--ink); --on-soft: var(--ink); --button: var(--pine); --on-button: var(--on-pine); --button-hover: var(--pine-deep); background: var(--field, none); }
   .invite--quiet .wrap { gap: 12px; padding-block: var(--section); }
   .invite--quiet h2 { font-size: var(--t-section); }
   .invite--quiet p { margin-top: 0; }
   .invite--quiet .actions { margin-top: 12px; }
-  .invite--quiet a:not(.button) { color: var(--pine); }
-  body:not([class*="field-"]) .invite--quiet .wrap { padding-top: 0; }
 
   /* Footer: crisis line, then where and when, then links, then the legal text. */
   .footer { container: footer / inline-size; font-size: 0.9375rem; line-height: 1.47; }
-  .footer__crisis { border-top: 0; }
   .footer__crisis p { padding-block: 16px; }
   .footer__crisis p a { display: inline-block; padding-block: 12px; margin-block: -12px; }
   .footer__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 16px; padding-block: 24px 16px; }
